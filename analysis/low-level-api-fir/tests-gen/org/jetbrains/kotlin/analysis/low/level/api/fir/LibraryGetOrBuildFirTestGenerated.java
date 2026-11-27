@@ -365,6 +365,12 @@ public class LibraryGetOrBuildFirTestGenerated extends AbstractLibraryGetOrBuild
   }
 
   @Test
+  @TestMetadata("secondUnnamedContextParameter.kt")
+  public void testSecondUnnamedContextParameter() {
+    run("secondUnnamedContextParameter.kt");
+  }
+
+  @Test
   @TestMetadata("secondaryConstructor.kt")
   public void testSecondaryConstructor() {
     run("secondaryConstructor.kt");
@@ -422,6 +428,12 @@ public class LibraryGetOrBuildFirTestGenerated extends AbstractLibraryGetOrBuild
   @TestMetadata("typealiasUnsignedConst.kt")
   public void testTypealiasUnsignedConst() {
     run("typealiasUnsignedConst.kt");
+  }
+
+  @Test
+  @TestMetadata("unnamedContextParameter.kt")
+  public void testUnnamedContextParameter() {
+    run("unnamedContextParameter.kt");
   }
 
   @Test
