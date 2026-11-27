@@ -77,6 +77,12 @@ public class LibraryGetOrBuildFirTestGenerated extends AbstractLibraryGetOrBuild
   }
 
   @Test
+  @TestMetadata("contextReceiversOfSameType.kt")
+  public void testContextReceiversOfSameType() {
+    run("contextReceiversOfSameType.kt");
+  }
+
+  @Test
   @TestMetadata("dataClass.kt")
   public void testDataClass() {
     run("dataClass.kt");

@@ -1,0 +1,9 @@
+KT element: KtNamedFunction
+KT element text:
+context(String: kotlin.String, String: kotlin.String)
+public fun contextReceiversOfSameType(): kotlin.Unit { /* compiled code */ }
+FIR element: FirNamedFunctionImpl
+
+FIR element rendered:
+context([ResolvedTo(BODY_RESOLVE)] String: R|kotlin/String|, [ResolvedTo(BODY_RESOLVE)] String: R|kotlin/String|)
+public final [ResolvedTo(BODY_RESOLVE)] fun contextReceiversOfSameType(): R|kotlin/Unit|
