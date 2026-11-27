@@ -131,6 +131,12 @@ public class StandaloneLibraryGetOrBuildFirTestGenerated extends AbstractStandal
   }
 
   @Test
+  @TestMetadata("innerClassOfGenericClassType.kt")
+  public void testInnerClassOfGenericClassType() {
+    run("innerClassOfGenericClassType.kt");
+  }
+
+  @Test
   @TestMetadata("multifileFacadeFunction.kt")
   public void testMultifileFacadeFunction() {
     run("multifileFacadeFunction.kt");
