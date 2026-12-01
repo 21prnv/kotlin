@@ -131,6 +131,12 @@ public class StandaloneLibraryGetOrBuildFirTestGenerated extends AbstractStandal
   }
 
   @Test
+  @TestMetadata("implicitNullableFlexibleType.kt")
+  public void testImplicitNullableFlexibleType() {
+    run("implicitNullableFlexibleType.kt");
+  }
+
+  @Test
   @TestMetadata("innerClassOfGenericClassType.kt")
   public void testInnerClassOfGenericClassType() {
     run("innerClassOfGenericClassType.kt");
