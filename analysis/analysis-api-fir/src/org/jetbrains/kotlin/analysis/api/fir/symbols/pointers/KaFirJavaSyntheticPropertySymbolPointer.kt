@@ -45,7 +45,8 @@ internal class KaFirJavaSyntheticPropertySymbolPointer(
         // The scope of the owner also has the properties of its superclasses, which have other owners or are fake overrides.
         // The owner is the class of the property or, if the setter comes from a subclass of it, the class of the setter.
         return symbol.takeIf {
-            (it.isMemberOf(owner) || setterClass == owner.toLookupTag()) && syntheticProperty.symbol.isFakeOverride == isFakeOverride
+            (it.isMemberOf(owner) || setterClass == owner.toLookupTag()) &&
+                    syntheticProperty.symbol.isFakeOverrideIn(owner) == isFakeOverride
         }
     }
 
