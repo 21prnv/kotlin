@@ -22,8 +22,10 @@ import org.jetbrains.kotlin.fir.containingClassLookupTag
 import org.jetbrains.kotlin.fir.declarations.synthetic.FirSyntheticProperty
 import org.jetbrains.kotlin.fir.declarations.utils.*
 import org.jetbrains.kotlin.fir.resolve.isSubclassOf
-import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
+import org.jetbrains.kotlin.fir.resolve.toClassSymbol
 import org.jetbrains.kotlin.fir.symbols.SyntheticSymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirAnonymousObjectSymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirSyntheticPropertySymbol
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.Name
@@ -132,12 +134,17 @@ internal class KaFirSyntheticJavaPropertySymbol(
 
         val firSession = analysisSession.firSession
         val getterClass = firSymbol.getterSymbol?.delegateFunctionSymbol?.containingClassLookupTag()
-        val setterClass = firSymbol.setterSymbol?.delegateFunctionSymbol?.containingClassLookupTag()?.toRegularClassSymbol(firSession)
+        val setterClass = firSymbol.setterSymbol?.delegateFunctionSymbol?.containingClassLookupTag()?.toClassSymbol(firSession)
         val isSetterFromSubclass = getterClass != null && setterClass != null &&
                 setterClass.isSubclassOf(getterClass, firSession, isStrict = true, lookupInterfaces = true)
 
         return if (isSetterFromSubclass) {
-            firSymbolBuilder.classifierBuilder.buildNamedClassSymbol(setterClass).createPointer()
+            val setterClassSymbol = when (setterClass) {
+                is FirRegularClassSymbol -> firSymbolBuilder.classifierBuilder.buildNamedClassSymbol(setterClass)
+                is FirAnonymousObjectSymbol -> firSymbolBuilder.classifierBuilder.buildAnonymousObjectSymbol(setterClass)
+            }
+
+            setterClassSymbol.createPointer()
         } else {
             // The class of the getter, which is the containing declaration
             createOwnerPointer()
