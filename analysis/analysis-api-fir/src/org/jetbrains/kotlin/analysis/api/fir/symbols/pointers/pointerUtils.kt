@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.analysis.api.symbols.markers.KaNamedSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
 import org.jetbrains.kotlin.analysis.low.level.api.fir.providers.FirCallableSignature
 import org.jetbrains.kotlin.analysis.utils.printer.prettyPrint
+import org.jetbrains.kotlin.fir.baseForIntersectionOverride
 import org.jetbrains.kotlin.fir.containingClassLookupTag
 import org.jetbrains.kotlin.fir.declarations.FirCallableDeclaration
 import org.jetbrains.kotlin.fir.isIntersectionOverride
@@ -92,15 +93,20 @@ internal fun KaCallableSymbol.isMemberOf(owner: FirClassSymbol<*>): Boolean =
  * Whether this callable is a fake override in the scope of the class that contains it, e.g., a substitution override in a subclass of a
  * generic class.
  *
- * Fake overrides of a use site, in the scope of a parameterized type or of an intersection type, don't count: the scope of the class has
- * their original declarations instead.
+ * A fake override of a use site, in the scope of a parameterized type or of an intersection type, is unwrapped to the callable that the
+ * scope of the class has instead.
  */
 internal val FirCallableSymbol<*>.isDeclarationSiteFakeOverride: Boolean
     get() {
         val symbol = unwrapUseSiteSubstitutionOverrides()
         return when {
             symbol.isSubstitutionOverride -> true
-            symbol.isIntersectionOverride -> symbol.dispatchReceiverType !is ConeIntersectionType
+            symbol.isIntersectionOverride -> when (symbol.dispatchReceiverType) {
+                // The containing class of an intersection override of a use site is the class of its base
+                is ConeIntersectionType -> symbol.baseForIntersectionOverride?.isDeclarationSiteFakeOverride == true
+                else -> true
+            }
+
             else -> false
         }
     }
