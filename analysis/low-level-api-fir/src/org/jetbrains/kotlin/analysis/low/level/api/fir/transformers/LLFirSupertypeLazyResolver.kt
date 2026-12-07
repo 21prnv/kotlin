@@ -241,12 +241,6 @@ private class LLFirSuperTypeTargetResolver(
             // A type alias may expand to a union type, whose components may point to further type aliases
             type.components.forEach(::crawlSupertype)
         }
-
-        if (type is ConeErrorType) {
-            // An error type may wrap a union type, e.g., with an unresolved component,
-            // whose components may point to type aliases which were resolved on demand
-            type.delegatedType?.let(::crawlSupertype)
-        }
     }
 
     private fun crawlSupertype(symbol: FirClassifierSymbol<*>) {

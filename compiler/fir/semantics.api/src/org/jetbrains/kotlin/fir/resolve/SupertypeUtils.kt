@@ -362,16 +362,7 @@ private fun FirClassifierSymbol<*>.isBoundedByRichError(session: FirSession): Bo
         is FirRegularClassSymbol -> isRichError || classId == StandardClassIds.RichError
         // Type aliases are expanded above, but the expansion might be unavailable, e.g., in case of an unresolved type alias.
         is FirTypeAliasSymbol -> fullyExpandedClass(session)?.isBoundedByRichError(session) == true
-        is FirTypeParameterSymbol -> fir.bounds.any { bound ->
-            val coneType = bound.coneTypeOrNull
-                // We need to expand typealiases to check for errorness, but using `fullyExpandedType` as is can lead to stack overflow
-                // in recursive type parameters (T : TA<T>).
-                // Because type arguments can't influence error-ness, we replace all type arguments with star projections.
-                ?.withArguments { ConeStarProjection }
-                ?.fullyExpandedType(session)
-                ?: return@isBoundedByRichError false
-            coneType.isBoundedByRichError(session)
-        }
+        is FirTypeParameterSymbol -> resolvedBounds.any { it.coneType.fullyExpandedType(session).isBoundedByRichError(session) }
         is FirAnonymousObjectSymbol -> false
     }
 }

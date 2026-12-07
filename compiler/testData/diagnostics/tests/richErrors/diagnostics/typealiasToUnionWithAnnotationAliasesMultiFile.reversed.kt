@@ -1,6 +1,8 @@
+// LL_FIR_DIVERGENCE
+// KT-91920, KT-91352 the attributes of annotation aliases depend on whether the alias is already resolved
+// LL_FIR_DIVERGENCE
 // RUN_PIPELINE_TILL: FRONTEND
 // FIR_DUMP
-// IGNORE_NON_REVERSED_RESOLVE: KT-91920, KT-91352 the attributes of annotation aliases depend on whether the alias is already resolved
 // FILE: a.kt
 error class E1
 

@@ -32,7 +32,6 @@ import org.jetbrains.kotlin.fir.types.ConeIntersectionType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.ConeTypeParameterType
 import org.jetbrains.kotlin.fir.types.ConeUnionType
-import org.jetbrains.kotlin.fir.types.nonErrorComponent
 
 @ThreadSafeMutableState
 internal class LLFirLazyDeclarationResolver : FirLazyDeclarationResolver() {
@@ -109,13 +108,10 @@ internal class LLFirLazyDeclarationResolver : FirLazyDeclarationResolver() {
                 else -> lazyResolveTypeToPhaseWithCallableMembersInSupertypes(expandedType, useSiteSession, toPhase, visited)
             }
 
-            // The scope of a union type is the scope of its non-error component
-            is ConeUnionType -> lazyResolveTypeToPhaseWithCallableMembersInSupertypes(
-                type.nonErrorComponent(useSiteSession),
-                useSiteSession,
-                toPhase,
-                visited,
-            )
+            // The scope of a union type is the scope of its non-error component, resolving all components is a safe superset
+            is ConeUnionType -> type.components.forEach {
+                lazyResolveTypeToPhaseWithCallableMembersInSupertypes(it, useSiteSession, toPhase, visited)
+            }
             is ConeTypeParameterType ->
                 lazyResolveBoundsToPhaseWithCallableMembersInSupertypes(type.lookupTag.symbol, useSiteSession, toPhase, visited)
             is ConeFlexibleType -> lazyResolveTypeToPhaseWithCallableMembersInSupertypes(type.lowerBound, useSiteSession, toPhase, visited)

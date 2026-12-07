@@ -42,7 +42,7 @@ object ConeTypeUnionizer {
             1 -> return flattened.single().withAttributes(attributes)
         }
 
-        val unionType = ConeUnionType(flattened, attributes)
+        val unionType = ConeUnionType(flattened.toList(), attributes)
 
         for ([index, component] in flattened.withIndex()) {
             if (index > 0 && component is ConeErrorType) {

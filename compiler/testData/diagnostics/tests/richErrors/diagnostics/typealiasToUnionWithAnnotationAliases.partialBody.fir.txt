@@ -1,4 +1,4 @@
-FILE: typealiasToUnionWithAnnotationAliases.kt
+FILE: typealiasToUnionWithAnnotationAliases.partialBody.kt
     public final error class E1 : R|kotlin/RichError| {
         public constructor(): R|E1| {
             super<R|kotlin/RichError|>()

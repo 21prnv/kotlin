@@ -41,7 +41,7 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 COMPILER_REQUIRED_ANNOTATIONS:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
     public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+        public? [ResolvedTo(COMPILER_REQUIRED_ANNOTATIONS)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -61,7 +61,7 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 COMPANION_GENERATION:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
     public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+        public? [ResolvedTo(COMPANION_GENERATION)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -81,7 +81,7 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 SUPER_TYPES:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
     public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+        public? [ResolvedTo(SUPER_TYPES)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -100,8 +100,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 TYPES:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final? error [ResolvedTo(TYPES)] class E : R|kotlin/RichError| {
+        public? [ResolvedTo(TYPES)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -120,8 +120,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 STATUS:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final error [ResolvedTo(STATUS)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(STATUS)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -140,8 +140,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 EXPECT_ACTUAL_MATCHING:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final error [ResolvedTo(EXPECT_ACTUAL_MATCHING)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(EXPECT_ACTUAL_MATCHING)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -160,8 +160,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 CONTRACTS:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final error [ResolvedTo(CONTRACTS)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(CONTRACTS)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -180,8 +180,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 IMPLICIT_TYPES_BODY_RESOLVE:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final error [ResolvedTo(IMPLICIT_TYPES_BODY_RESOLVE)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(IMPLICIT_TYPES_BODY_RESOLVE)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -204,8 +204,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 CONSTANT_EVALUATION:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final error [ResolvedTo(CONSTANT_EVALUATION)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(CONSTANT_EVALUATION)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -228,8 +228,8 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 ANNOTATION_ARGUMENTS:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
+    public final error [ResolvedTo(ANNOTATION_ARGUMENTS)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(ANNOTATION_ARGUMENTS)] [ContainingClassKey=E] constructor(): R|E| {
             LAZY_super<R|kotlin/RichError|>
         }
 
@@ -252,9 +252,9 @@ FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
 
 BODY_RESOLVE:
 FILE: [ResolvedTo(IMPORTS)] typeAliasToUnionBound.kt
-    public final? error [ResolvedTo(SUPER_TYPES)] class E : R|kotlin/RichError| {
-        public? [ResolvedTo(RAW_FIR)] [ContainingClassKey=E] constructor(): R|E| {
-            LAZY_super<R|kotlin/RichError|>
+    public final error [ResolvedTo(BODY_RESOLVE)] class E : R|kotlin/RichError| {
+        public [ResolvedTo(BODY_RESOLVE)] [ContainingClassKey=E] constructor(): R|E| {
+            super<R|kotlin/RichError|>()
         }
 
     }

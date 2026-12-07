@@ -359,7 +359,7 @@ annotation class DelicateUnionConstructor
  *
  * The contract of the class is
  *
- * - [components] contains at least two entries.
+ * - [components] contains at least two distinct entries in their syntactic order.
  * - no entry of [components] is a union type or a flexible type with union bounds.
  * - the nullability of the union type is the nullability of the first component.
  *
@@ -373,7 +373,7 @@ annotation class DelicateUnionConstructor
  * is not guaranteed by this class. It's checked by `FirResolvedUnionTypeRefChecker`.
  */
 class ConeUnionType @DelicateUnionConstructor constructor(
-    val components: Set<ConeKotlinType>,
+    val components: List<ConeKotlinType>,
     override val attributes: ConeAttributes,
 ) : ConeSimpleKotlinType(), ConeTypeConstructorMarker {
     init {
