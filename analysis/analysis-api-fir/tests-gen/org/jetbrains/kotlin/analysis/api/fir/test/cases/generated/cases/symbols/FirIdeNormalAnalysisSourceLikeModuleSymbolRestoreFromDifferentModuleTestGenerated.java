@@ -46,6 +46,30 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolRestoreFromDifferentModul
   }
 
   @Test
+  @TestMetadata("addedHidingJavaFieldOfGenericSuperclass.kt")
+  public void testAddedHidingJavaFieldOfGenericSuperclass() {
+    run("addedHidingJavaFieldOfGenericSuperclass.kt");
+  }
+
+  @Test
+  @TestMetadata("addedOverridingJavaAccessorsOfGenericSuperclass.kt")
+  public void testAddedOverridingJavaAccessorsOfGenericSuperclass() {
+    run("addedOverridingJavaAccessorsOfGenericSuperclass.kt");
+  }
+
+  @Test
+  @TestMetadata("addedOverridingJavaGetterOfGenericSuperclass.kt")
+  public void testAddedOverridingJavaGetterOfGenericSuperclass() {
+    run("addedOverridingJavaGetterOfGenericSuperclass.kt");
+  }
+
+  @Test
+  @TestMetadata("addedOverridingJavaSetterOfGenericSuperclass.kt")
+  public void testAddedOverridingJavaSetterOfGenericSuperclass() {
+    run("addedOverridingJavaSetterOfGenericSuperclass.kt");
+  }
+
+  @Test
   public void testAllFilesPresentInSymbolRestoreFromDifferentModule() {
     KtTestUtil.assertAllTestsPresentByMetadataWithExcluded(this.getClass(), new File("analysis/analysis-api/testData/symbols/symbolRestoreFromDifferentModule"), Pattern.compile("^(.+)\\.(kt|kts)$"), null, true);
   }
@@ -126,6 +150,24 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolRestoreFromDifferentModul
   @TestMetadata("javaOverriddenSyntheticPropertyWithOverridingGetter.kt")
   public void testJavaOverriddenSyntheticPropertyWithOverridingGetter() {
     run("javaOverriddenSyntheticPropertyWithOverridingGetter.kt");
+  }
+
+  @Test
+  @TestMetadata("javaSyntheticPropertyWithAddedOverridingGetterAndInheritedSetter.kt")
+  public void testJavaSyntheticPropertyWithAddedOverridingGetterAndInheritedSetter() {
+    run("javaSyntheticPropertyWithAddedOverridingGetterAndInheritedSetter.kt");
+  }
+
+  @Test
+  @TestMetadata("javaSyntheticPropertyWithAddedOverridingGetterOfTwoInterfaces.kt")
+  public void testJavaSyntheticPropertyWithAddedOverridingGetterOfTwoInterfaces() {
+    run("javaSyntheticPropertyWithAddedOverridingGetterOfTwoInterfaces.kt");
+  }
+
+  @Test
+  @TestMetadata("javaSyntheticPropertyWithAddedOverridingSetterAndInheritedGetter.kt")
+  public void testJavaSyntheticPropertyWithAddedOverridingSetterAndInheritedGetter() {
+    run("javaSyntheticPropertyWithAddedOverridingSetterAndInheritedGetter.kt");
   }
 
   @Test

@@ -363,6 +363,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   }
 
   @Test
+  @TestMetadata("javaField_intersectionOverrideOfGenericSubclass.kt")
+  public void testJavaField_intersectionOverrideOfGenericSubclass() {
+    run("javaField_intersectionOverrideOfGenericSubclass.kt");
+  }
+
+  @Test
   @TestMetadata("javaInterfaceOneMethod.kt")
   public void testJavaInterfaceOneMethod() {
     run("javaInterfaceOneMethod.kt");
@@ -429,9 +435,21 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   }
 
   @Test
+  @TestMetadata("javaOverriddenSyntheticPropertyWithAccessorsFromGenericSuperclass.kt")
+  public void testJavaOverriddenSyntheticPropertyWithAccessorsFromGenericSuperclass() {
+    run("javaOverriddenSyntheticPropertyWithAccessorsFromGenericSuperclass.kt");
+  }
+
+  @Test
   @TestMetadata("javaOverriddenSyntheticPropertyWithInheritedAccessors.kt")
   public void testJavaOverriddenSyntheticPropertyWithInheritedAccessors() {
     run("javaOverriddenSyntheticPropertyWithInheritedAccessors.kt");
+  }
+
+  @Test
+  @TestMetadata("javaOverriddenSyntheticPropertyWithUnchangedAccessorsFromGenericSuperclass.kt")
+  public void testJavaOverriddenSyntheticPropertyWithUnchangedAccessorsFromGenericSuperclass() {
+    run("javaOverriddenSyntheticPropertyWithUnchangedAccessorsFromGenericSuperclass.kt");
   }
 
   @Test
@@ -465,6 +483,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   }
 
   @Test
+  @TestMetadata("javaSyntheticPropertyWithGetterFromTwoInterfaces.kt")
+  public void testJavaSyntheticPropertyWithGetterFromTwoInterfaces() {
+    run("javaSyntheticPropertyWithGetterFromTwoInterfaces.kt");
+  }
+
+  @Test
   @TestMetadata("javaSyntheticPropertyWithGetterOverride.kt")
   public void testJavaSyntheticPropertyWithGetterOverride() {
     run("javaSyntheticPropertyWithGetterOverride.kt");
@@ -474,6 +498,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   @TestMetadata("javaSyntheticPropertyWithGetterOverrideOfGenericSuperclass.kt")
   public void testJavaSyntheticPropertyWithGetterOverrideOfGenericSuperclass() {
     run("javaSyntheticPropertyWithGetterOverrideOfGenericSuperclass.kt");
+  }
+
+  @Test
+  @TestMetadata("javaSyntheticPropertyWithSetterFromGenericSubclassOfGetterClass.kt")
+  public void testJavaSyntheticPropertyWithSetterFromGenericSubclassOfGetterClass() {
+    run("javaSyntheticPropertyWithSetterFromGenericSubclassOfGetterClass.kt");
   }
 
   @Test
@@ -489,6 +519,18 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   }
 
   @Test
+  @TestMetadata("javaSyntheticPropertyWithSetterOverrideInAnonymousObject.kt")
+  public void testJavaSyntheticPropertyWithSetterOverrideInAnonymousObject() {
+    run("javaSyntheticPropertyWithSetterOverrideInAnonymousObject.kt");
+  }
+
+  @Test
+  @TestMetadata("javaSyntheticPropertyWithSetterOverrideInKotlinClass.kt")
+  public void testJavaSyntheticPropertyWithSetterOverrideInKotlinClass() {
+    run("javaSyntheticPropertyWithSetterOverrideInKotlinClass.kt");
+  }
+
+  @Test
   @TestMetadata("javaSyntheticPropertyWithSetterOverrideOfGenericSuperclass.kt")
   public void testJavaSyntheticPropertyWithSetterOverrideOfGenericSuperclass() {
     run("javaSyntheticPropertyWithSetterOverrideOfGenericSuperclass.kt");
@@ -498,6 +540,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   @TestMetadata("javaSyntheticProperty_intersectionOverride.kt")
   public void testJavaSyntheticProperty_intersectionOverride() {
     run("javaSyntheticProperty_intersectionOverride.kt");
+  }
+
+  @Test
+  @TestMetadata("javaSyntheticProperty_intersectionOverrideOfGenericSubclass.kt")
+  public void testJavaSyntheticProperty_intersectionOverrideOfGenericSubclass() {
+    run("javaSyntheticProperty_intersectionOverrideOfGenericSubclass.kt");
   }
 
   @Test

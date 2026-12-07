@@ -6,12 +6,14 @@
 package org.jetbrains.kotlin.analysis.api.fir.test.cases.symbols
 
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.fir.test.cases.symbols.SymbolRestoreFromDifferentModuleTestDirectives.JAVA_ACCESSOR_SYMBOL
 import org.jetbrains.kotlin.analysis.api.fir.test.cases.symbols.SymbolRestoreFromDifferentModuleTestDirectives.SYMBOL_BY_JAVA_PSI
 import org.jetbrains.kotlin.analysis.api.platform.projectStructure.KotlinProjectStructureProvider
 import org.jetbrains.kotlin.analysis.api.renderer.declarations.impl.KaDeclarationRendererForDebug
 import org.jetbrains.kotlin.analysis.api.renderer.render
 import org.jetbrains.kotlin.analysis.api.symbols.KaDebugRenderer
 import org.jetbrains.kotlin.analysis.api.symbols.KaDeclarationSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaSyntheticJavaPropertySymbol
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.restoreSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.symbol
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
@@ -22,6 +24,7 @@ import org.jetbrains.kotlin.psi.KtDeclaration
 import org.jetbrains.kotlin.psi.KtElement
 import org.jetbrains.kotlin.psi.KtReferenceExpression
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
+import org.jetbrains.kotlin.test.directives.model.RegisteredDirectives
 import org.jetbrains.kotlin.test.directives.model.SimpleDirectivesContainer
 import org.jetbrains.kotlin.test.services.TestServices
 import org.jetbrains.kotlin.test.services.assertions
@@ -46,10 +49,10 @@ abstract class AbstractSymbolRestoreFromDifferentModuleTest : AbstractAnalysisAp
         val project = element.project
         val elementModule = KotlinProjectStructureProvider.getModule(project, element, useSiteModule = null)
         val restoreAtModule = KotlinProjectStructureProvider.getModule(project, restoreAt, useSiteModule = null)
-        val isSymbolByJavaPsi = SYMBOL_BY_JAVA_PSI in testServices.moduleStructure.allDirectives
+        val directives = testServices.moduleStructure.allDirectives
 
         val [debugRendered, prettyRendered, pointer] = analyzeForTest(element) {
-            val symbol = getSymbol(element, isSymbolByJavaPsi)
+            val symbol = getSymbol(element, directives)
             val pointer = symbol.createPointer()
             Triple(KaDebugRenderer().render(symbol), symbol.render(defaultRenderer), pointer)
         }
@@ -80,18 +83,24 @@ abstract class AbstractSymbolRestoreFromDifferentModuleTest : AbstractAnalysisAp
     }
 
     /**
-     * Returns the symbol of [element], which is a declaration or a reference, or the symbol of its Java declaration if
-     * [isSymbolByJavaPsi] is `true`.
+     * Returns the symbol of [element], which is a declaration or a reference. With [SYMBOL_BY_JAVA_PSI], it's the symbol of the Java
+     * declaration of that symbol instead, and with [JAVA_ACCESSOR_SYMBOL], the Java setter of that synthetic Java property or, without
+     * a setter, its Java getter.
      */
     context(_: KaSession)
-    private fun getSymbol(element: KtElement, isSymbolByJavaPsi: Boolean): KaDeclarationSymbol {
+    private fun getSymbol(element: KtElement, directives: RegisteredDirectives): KaDeclarationSymbol {
         val symbol = when (element) {
             is KtDeclaration -> element.symbol
             is KtReferenceExpression -> element.resolveSymbolPreferringCall() ?: error("Failed to resolve the reference at the caret")
             else -> unexpectedElementError<KtElement>(element)
         }
 
-        val symbolToRestore = if (isSymbolByJavaPsi) symbol.symbolByJavaPsi else symbol
+        val symbolToRestore = when {
+            SYMBOL_BY_JAVA_PSI in directives -> symbol.symbolByJavaPsi
+            JAVA_ACCESSOR_SYMBOL in directives -> (symbol as KaSyntheticJavaPropertySymbol).run { javaSetterSymbol ?: javaGetterSymbol }
+            else -> symbol
+        }
+
         return symbolToRestore as? KaDeclarationSymbol ?: error("Expected a declaration symbol, got $symbolToRestore")
     }
 
@@ -103,5 +112,9 @@ abstract class AbstractSymbolRestoreFromDifferentModuleTest : AbstractAnalysisAp
 object SymbolRestoreFromDifferentModuleTestDirectives : SimpleDirectivesContainer() {
     val SYMBOL_BY_JAVA_PSI by directive(
         description = "Restore the symbol of the Java declaration of the symbol at the caret, as `symbolByJavaPsi` tests do",
+    )
+
+    val JAVA_ACCESSOR_SYMBOL by directive(
+        description = "Restore the Java setter of the synthetic Java property at the caret or, without a setter, its Java getter",
     )
 }
