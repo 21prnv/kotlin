@@ -23,7 +23,7 @@ import org.jetbrains.kotlin.documentation.analyzer.internal.checkElementIds
 public fun generateDocumentationBundle(
     moduleName: String,
     sourceSets: List<KdAnalyzerSourceSet>,
-    filters: KdFilters = KdFilters(),
+    filters: KdAnalyzerFilters = KdAnalyzerFilters(),
 ): KdBundle {
     require(sourceSets.isNotEmpty()) { "At least one source set is required." }
     val names = sourceSets.map { it.name }
@@ -41,6 +41,6 @@ public fun generateDocumentationBundle(
         ?: KdBundle(schemaVersion = KDM_SCHEMA_VERSION, fragments = emptyList(), expectActualMappings = emptyList())
 }
 
-public class KdFilters(
+public class KdAnalyzerFilters(
     public val visibilities: Set<KdVisibility> = setOf(KdVisibility.PUBLIC, KdVisibility.PROTECTED)
 )

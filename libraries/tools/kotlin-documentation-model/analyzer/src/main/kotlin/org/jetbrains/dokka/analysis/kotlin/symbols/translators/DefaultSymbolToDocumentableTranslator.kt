@@ -48,7 +48,7 @@ import org.jetbrains.kotlin.analysis.api.scopes.*
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.types.*
 import org.jetbrains.kotlin.documentation.KdVisibility
-import org.jetbrains.kotlin.documentation.analyzer.KdFilters
+import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerFilters
 import org.jetbrains.kotlin.load.java.JvmAbi
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.JvmStandardClassIds
@@ -99,7 +99,7 @@ internal class DokkaSymbolVisitor(
     private val analysisContext: KotlinAnalysis,
     private val logger: DokkaLogger,
     private val javadocParser: JavadocParser? = null,
-    private val filters: KdFilters,
+    private val filters: KdAnalyzerFilters,
     lightMethodChecker: BreakingAbstractionKotlinLightMethodChecker,
 ) {
     private val psiHelper = PsiHelper(logger, lightMethodChecker)

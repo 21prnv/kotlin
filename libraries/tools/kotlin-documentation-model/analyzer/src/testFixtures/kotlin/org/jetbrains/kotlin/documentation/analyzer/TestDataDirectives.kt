@@ -147,6 +147,6 @@ internal fun generateDocumentationBundleFromTestData(file: File): KdBundle {
     return generateDocumentationBundle(
         moduleName = file.nameWithoutExtension,
         sourceSets = sourceSets,
-        filters = KdFilters(visibilities = visibilities)
+        filters = KdAnalyzerFilters(visibilities = visibilities)
     )
 }

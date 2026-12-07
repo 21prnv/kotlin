@@ -5,7 +5,7 @@
 package org.jetbrains.dokka
 
 import org.jetbrains.kotlin.documentation.KdVisibility
-import org.jetbrains.kotlin.documentation.analyzer.KdFilters
+import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerFilters
 import java.io.File
 import java.io.Serializable
 
@@ -138,7 +138,7 @@ internal interface DokkaConfiguration : Serializable {
      */
     val finalizeCoroutines: Boolean
 
-    val filters: KdFilters
+    val filters: KdAnalyzerFilters
 
     enum class SerializationFormat : Serializable {
         JSON, XML

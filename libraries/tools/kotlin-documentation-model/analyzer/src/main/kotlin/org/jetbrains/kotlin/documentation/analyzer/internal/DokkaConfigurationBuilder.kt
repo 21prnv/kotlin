@@ -9,10 +9,9 @@ import org.jetbrains.dokka.DokkaConfigurationImpl
 import org.jetbrains.dokka.DokkaSourceSetID
 import org.jetbrains.dokka.DokkaSourceSetImpl
 import org.jetbrains.dokka.Platform
-import org.jetbrains.kotlin.documentation.KdVisibility
 import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerPlatform
 import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerSourceSet
-import org.jetbrains.kotlin.documentation.analyzer.KdFilters
+import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerFilters
 
 /**
  * Builds the [DokkaConfigurationImpl] used to drive the (internal) Dokka analysis pipeline out of the public,
@@ -21,7 +20,7 @@ import org.jetbrains.kotlin.documentation.analyzer.KdFilters
 internal fun buildDokkaConfiguration(
     moduleName: String,
     sourceSets: List<KdAnalyzerSourceSet>,
-    filters: KdFilters,
+    filters: KdAnalyzerFilters,
 ): DokkaConfigurationImpl =
     DokkaConfigurationImpl(
         moduleName = moduleName,

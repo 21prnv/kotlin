@@ -13,7 +13,7 @@ import org.jetbrains.dokka.model.doc.DocumentationNode
 import org.jetbrains.dokka.model.doc.Text
 import org.jetbrains.dokka.model.properties.PropertyContainer
 import org.jetbrains.kotlin.documentation.KdVisibility
-import org.jetbrains.kotlin.documentation.analyzer.KdFilters
+import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerFilters
 import java.io.File
 
 internal fun dokkaConfiguration(block: TestDokkaConfigurationBuilder.() -> Unit): DokkaConfigurationImpl =
@@ -44,7 +44,7 @@ internal class TestDokkaConfigurationBuilder {
     public var suppressInheritedMembers: Boolean = DokkaDefaults.suppressInheritedMembers
     private val lazySourceSets = mutableListOf<Lazy<DokkaSourceSetImpl>>()
 
-    public var filters: KdFilters = KdFilters()
+    public var filters: KdAnalyzerFilters = KdAnalyzerFilters()
 
     public fun build(): DokkaConfigurationImpl = DokkaConfigurationImpl(
         moduleName = moduleName,
@@ -140,7 +140,7 @@ internal class DokkaSourceSetBuilder(
 internal class KdFiltersBuilder(
     var visibilities: Set<KdVisibility> = setOf(KdVisibility.PUBLIC, KdVisibility.PROTECTED)
 ) {
-    public fun build(): KdFilters = KdFilters(visibilities)
+    public fun build(): KdAnalyzerFilters = KdAnalyzerFilters(visibilities)
 }
 
 internal val defaultSourceSet: DokkaSourceSetImpl = DokkaSourceSetImpl(

@@ -5,7 +5,7 @@
 package org.jetbrains.dokka
 
 import org.jetbrains.dokka.DokkaConfiguration.DokkaSourceSet
-import org.jetbrains.kotlin.documentation.analyzer.KdFilters
+import org.jetbrains.kotlin.documentation.analyzer.KdAnalyzerFilters
 import java.io.File
 
 internal data class DokkaConfigurationImpl(
@@ -21,7 +21,7 @@ internal data class DokkaConfigurationImpl(
     override val includes: Set<File> = emptySet(),
     override val suppressInheritedMembers: Boolean = DokkaDefaults.suppressInheritedMembers,
     override val finalizeCoroutines: Boolean = true,
-    override val filters: KdFilters = KdFilters(),
+    override val filters: KdAnalyzerFilters = KdAnalyzerFilters(),
 ) : DokkaConfiguration
 
 internal data class PluginConfigurationImpl(
