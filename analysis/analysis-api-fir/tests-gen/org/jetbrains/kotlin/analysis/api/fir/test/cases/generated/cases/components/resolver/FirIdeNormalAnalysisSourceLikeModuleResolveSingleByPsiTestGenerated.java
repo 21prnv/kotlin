@@ -435,6 +435,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleResolveSingleByPsiTestGenerated
   }
 
   @Test
+  @TestMetadata("delegateToConstructorParameter.kt")
+  public void testDelegateToConstructorParameter() {
+    run("delegateToConstructorParameter.kt");
+  }
+
+  @Test
   @TestMetadata("delegatedConstructor.kt")
   public void testDelegatedConstructor() {
     run("delegatedConstructor.kt");
