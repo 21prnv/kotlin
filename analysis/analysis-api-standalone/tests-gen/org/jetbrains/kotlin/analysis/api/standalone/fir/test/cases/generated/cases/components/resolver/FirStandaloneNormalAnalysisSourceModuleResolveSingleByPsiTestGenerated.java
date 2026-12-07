@@ -1041,6 +1041,12 @@ public class FirStandaloneNormalAnalysisSourceModuleResolveSingleByPsiTestGenera
   }
 
   @Test
+  @TestMetadata("lookupLocallyDoWhileValue.kt")
+  public void testLookupLocallyDoWhileValue() {
+    run("lookupLocallyDoWhileValue.kt");
+  }
+
+  @Test
   @TestMetadata("lookupLocallyShouldNotResolveNonLocalProperties.kt")
   public void testLookupLocallyShouldNotResolveNonLocalProperties() {
     run("lookupLocallyShouldNotResolveNonLocalProperties.kt");
@@ -8117,6 +8123,12 @@ public class FirStandaloneNormalAnalysisSourceModuleResolveSingleByPsiTestGenera
     @TestMetadata("localClassWithCompanionObject.kt")
     public void testLocalClassWithCompanionObject() {
       run("localClassWithCompanionObject.kt");
+    }
+
+    @Test
+    @TestMetadata("lookupLocallyDoWhileType.kt")
+    public void testLookupLocallyDoWhileType() {
+      run("lookupLocallyDoWhileType.kt");
     }
 
     @Test

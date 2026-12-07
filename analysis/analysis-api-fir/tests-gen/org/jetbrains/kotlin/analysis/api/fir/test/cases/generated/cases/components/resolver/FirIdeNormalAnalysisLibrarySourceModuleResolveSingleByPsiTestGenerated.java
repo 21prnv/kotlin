@@ -1041,6 +1041,12 @@ public class FirIdeNormalAnalysisLibrarySourceModuleResolveSingleByPsiTestGenera
   }
 
   @Test
+  @TestMetadata("lookupLocallyDoWhileValue.kt")
+  public void testLookupLocallyDoWhileValue() {
+    run("lookupLocallyDoWhileValue.kt");
+  }
+
+  @Test
   @TestMetadata("lookupLocallyShouldNotResolveNonLocalProperties.kt")
   public void testLookupLocallyShouldNotResolveNonLocalProperties() {
     run("lookupLocallyShouldNotResolveNonLocalProperties.kt");
