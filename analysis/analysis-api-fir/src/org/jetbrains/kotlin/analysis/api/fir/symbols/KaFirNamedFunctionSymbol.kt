@@ -317,7 +317,6 @@ internal class KaFirNamedFunctionSymbol private constructor(
                         ownerPointer = createOwnerPointer(),
                         propertyName = propertyName,
                         isGetter = accessorKind == KaSyntheticJavaPropertyAccessorKind.GETTER,
-                        isFakeOverride = firSymbol.isDeclarationSiteFakeOverride,
                         originalSymbol = this
                     )
                 }

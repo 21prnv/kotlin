@@ -30,7 +30,6 @@ internal class KaFirJavaSyntheticPropertyAccessorFunctionSymbolPointer(
     ownerPointer: KaSymbolPointer<KaDeclarationContainerSymbol>,
     private val propertyName: Name,
     private val isGetter: Boolean,
-    private val isFakeOverride: Boolean,
     originalSymbol: KaNamedFunctionSymbol?,
 ) : KaFirMemberSymbolPointer<KaNamedFunctionSymbol>(ownerPointer, originalSymbol = originalSymbol) {
     context(analysisSession: KaFirSession)
@@ -48,8 +47,9 @@ internal class KaFirJavaSyntheticPropertyAccessorFunctionSymbolPointer(
 
         val symbol = analysisSession.firSymbolBuilder.functionBuilder.buildNamedFunctionSymbol(functionSymbol)
 
-        // The property in the scope of the owner can take the accessor of a superclass, which has another owner, or its fake override
-        return symbol.takeIf { it.isMemberOf(owner) && it.firSymbol.isDeclarationSiteFakeOverride == isFakeOverride }
+        // The property in the scope of the owner can take the accessor of a superclass, which has another owner, or its fake override.
+        // The pointer is created only for an accessor that the owner declares.
+        return symbol.takeIf { it.isMemberOf(owner) && !it.firSymbol.isDeclarationSiteFakeOverride }
     }
 
     override fun pointsToTheSameSymbolAs(other: KaSymbolPointer<KaSymbol>): Boolean {
@@ -57,7 +57,6 @@ internal class KaFirJavaSyntheticPropertyAccessorFunctionSymbolPointer(
                 other is KaFirJavaSyntheticPropertyAccessorFunctionSymbolPointer &&
                 other.propertyName == propertyName &&
                 other.isGetter == isGetter &&
-                other.isFakeOverride == isFakeOverride &&
                 hasTheSameOwner(other)
     }
 }
