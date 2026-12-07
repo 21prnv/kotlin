@@ -1,4 +1,5 @@
-// A member of an external class is external without the modifier, which cannot be written on it.
+// TARGET_PLATFORM: JS
+
 external class External(val constructorProperty: Int) {
     fun function()
 
@@ -44,14 +45,3 @@ external enum class ExternalEnum {
 external fun topLevelFunction()
 
 external val topLevelProperty: Int
-
-// A member of another class has to declare the modifier itself.
-class Regular {
-    external fun function()
-
-    fun nonExternalFunction() {}
-
-    class Nested {
-        external fun nestedFunction()
-    }
-}

@@ -43,13 +43,3 @@ external enum class ExternalEnum {
 external fun topLevelFunction()
 
 external val topLevelProperty: Int
-
-class Regular {
-  external fun function()
-
-  fun nonExternalFunction()
-
-  class Nested {
-    external fun nestedFunction()
-  }
-}

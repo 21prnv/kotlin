@@ -180,6 +180,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleRendererTestGenerated extends A
     }
 
     @Test
+    @TestMetadata("externalJvmFunctions.kt")
+    public void testExternalJvmFunctions() {
+      run("externalJvmFunctions.kt");
+    }
+
+    @Test
     @TestMetadata("finalOverride.kt")
     public void testFinalOverride() {
       run("finalOverride.kt");
