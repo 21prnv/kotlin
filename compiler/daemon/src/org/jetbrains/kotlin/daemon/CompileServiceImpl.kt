@@ -1478,26 +1478,25 @@ internal class RunningCompilations {
         compilations.remove(compilationId)
     }
 
-    fun cancel(compilationId: Int) =
-        compilations.remove(compilationId).let { disposable: Disposable? ->
+    @Synchronized
+    fun cancel(compilationId: Int) {
+        return compilations.remove(compilationId).let { disposable: Disposable? ->
             if (disposable != null) {
                 Disposer.dispose(disposable)
-                true
             } else {
                 cancelledCompilations.add(compilationId)
-                false
             }
         }
+    }
 
+    @Synchronized
     fun add(compilationId: Int, disposable: Disposable? = null) {
-        if (cancelledCompilations.contains(compilationId)) {
+        if (cancelledCompilations.remove(compilationId)) {
             // operation was cancelled before it even started
-            cancelledCompilations.remove(compilationId)
             try {
                 disposable?.let { Disposer.dispose(it) }
             } catch (_: Throwable) {
             }
-            cancelledCompilations.remove(compilationId)
         } else {
             compilations[compilationId] = disposable ?: Disposer.newDisposable("Empty disposable for running compilation")
         }
@@ -1511,6 +1510,7 @@ internal class RunningCompilations {
         }
     }
 
+    @Synchronized
     fun cancelAll() {
         val iter = compilations.iterator()
         while (iter.hasNext()) {
