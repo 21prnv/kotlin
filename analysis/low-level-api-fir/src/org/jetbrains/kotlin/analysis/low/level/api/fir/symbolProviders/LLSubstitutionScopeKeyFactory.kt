@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.fir.scopes.SubstitutionScopeKeyFactory
 import org.jetbrains.kotlin.fir.scopes.impl.toConeType
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeClassLikeLookupTag
+import org.jetbrains.kotlin.fir.types.ConeFlexibleType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.ConeUnionType
 import org.jetbrains.kotlin.fir.types.classLikeLookupTagIfAny
@@ -152,6 +153,10 @@ class LLSubstitutionScopeKeyFactory(private val session: LLFirSession) : Substit
     /**
      * Calls [action] for each type nested in [this] type with its position: the type arguments, or the components of a union type,
      * which has no type arguments of its own.
+     *
+     * The annotations and type arguments of a flexible type are those of its lower bound, so a non-trivial upper bound, which may carry
+     * other annotations, is a nested type of its own at [UPPER_BOUND_INDEX].
+     * The upper bound of a trivial flexible type is a nullable copy of the lower bound, so it adds nothing.
      */
     private inline fun ConeKotlinType.forEachNestedType(action: (index: Int, type: ConeKotlinType) -> Unit) {
         val unionType = lowerBoundIfFlexible() as? ConeUnionType
@@ -160,12 +165,15 @@ class LLSubstitutionScopeKeyFactory(private val session: LLFirSession) : Substit
             for ([index, errorType] in unionType.richErrorTypes.withIndex()) {
                 action(index + 1, errorType)
             }
-            return
+        } else {
+            for ([index, typeArgument] in typeArguments.withIndex()) {
+                val type = typeArgument.type ?: continue
+                action(index, type)
+            }
         }
 
-        for ([index, typeArgument] in typeArguments.withIndex()) {
-            val type = typeArgument.type ?: continue
-            action(index, type)
+        if (this is ConeFlexibleType && !isTrivial) {
+            action(UPPER_BOUND_INDEX, upperBound)
         }
     }
 
@@ -187,15 +195,15 @@ class LLSubstitutionScopeKeyFactory(private val session: LLFirSession) : Substit
 
         fun pop(index: Int) {
             assert(size > 0 && stack[size - 1] == index)
-            stack[size - 1] = -1
+            stack[size - 1] = UNUSED_SLOT_INDEX
             size -= 1
         }
 
         fun createAnnotation(lookupTag: ConeClassLikeLookupTag?): TypeArgumentAnnotation {
             if (size <= ShallowTypeArgumentAnnotation.CAPACITY) {
-                val a = if (size >= 1) stack[0] else -1
-                val b = if (size >= 2) stack[1] else -1
-                val c = if (size >= 3) stack[2] else -1
+                val a = if (size >= 1) stack[0] else UNUSED_SLOT_INDEX
+                val b = if (size >= 2) stack[1] else UNUSED_SLOT_INDEX
+                val c = if (size >= 3) stack[2] else UNUSED_SLOT_INDEX
                 return ShallowTypeArgumentAnnotation(lookupTag, a, b, c)
             } else {
                 val path = stack.copyOf(size)
@@ -209,6 +217,7 @@ class LLSubstitutionScopeKeyFactory(private val session: LLFirSession) : Substit
      *
      * The position is the path of type-argument indices from the top-level substituted type argument down to the annotated type
      * (e.g., path `[1, 0]` means the first nested type argument of the second top-level type argument).
+     * [UPPER_BOUND_INDEX] in the path stands for the upper bound of a flexible type.
      */
     @LLFirInternals
     interface TypeArgumentAnnotation {
@@ -217,7 +226,7 @@ class LLSubstitutionScopeKeyFactory(private val session: LLFirSession) : Substit
 
     /**
      * An annotation at a path of depth < 4. Stores the path as three [Int] fields ([a], [b], [c]) to avoid an [IntArray] allocation.
-     * Unused tail slots are set to `-1`.
+     * Unused tail slots are set to [UNUSED_SLOT_INDEX].
      *
      * Capacity=3 is chosen for pragmatic reasons (deep generics are uncommon), and because this way the object layout will be
      * 32 bytes for all reference compression modes (12B header, 4B * 3 ints, 4B/8B for a lookup tag reference).
@@ -254,5 +263,19 @@ class LLSubstitutionScopeKeyFactory(private val session: LLFirSession) : Substit
         override fun toString(): String {
             return "LargeStack" + path.contentToString() + " for $lookupTag"
         }
+    }
+
+    private companion object {
+        /**
+         * The value of unused path slots, in [Stack] and in [ShallowTypeArgumentAnnotation].
+         * Differs from all type argument indices.
+         */
+        const val UNUSED_SLOT_INDEX = -1
+
+        /**
+         * The position of the upper bound of a non-trivial flexible type among its nested types.
+         * Differs from all type argument indices and from [UNUSED_SLOT_INDEX].
+         */
+        const val UPPER_BOUND_INDEX = -2
     }
 }

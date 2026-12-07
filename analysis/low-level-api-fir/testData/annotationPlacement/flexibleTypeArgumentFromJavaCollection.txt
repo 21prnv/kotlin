@@ -1,3 +1,6 @@
 Box<ft<kotlin/collections/MutableList<@R|A|()  kotlin/String!>, kotlin/collections/List<@R|A|()  kotlin/String!>?>>
 
 SmallStack[0, 0, -1] for A
+SmallStack[0, 0, -2] for A
+SmallStack[0, -2, 0] for A
+LargeStack[0, -2, 0, -2] for A
