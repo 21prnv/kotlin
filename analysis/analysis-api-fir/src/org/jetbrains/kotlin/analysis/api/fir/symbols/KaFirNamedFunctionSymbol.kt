@@ -264,7 +264,8 @@ internal class KaFirNamedFunctionSymbol private constructor(
             return KaFirDynamicFunctionSymbolPointer(name, this)
         }
 
-        if (origin.isFromJava) {
+        // A Java class can also inherit the accessor as a fake override, which has another origin
+        if (origin.isFromJava || firSymbol.isDeclarationSiteFakeOverride) {
             createJavaSyntheticPropertyAccessorPointerIfApplicable()?.let { return it }
         }
 
@@ -317,6 +318,7 @@ internal class KaFirNamedFunctionSymbol private constructor(
                         ownerPointer = createOwnerPointer(),
                         propertyName = propertyName,
                         isGetter = accessorKind == KaSyntheticJavaPropertyAccessorKind.GETTER,
+                        isFakeOverride = firSymbol.isDeclarationSiteFakeOverride,
                         originalSymbol = this
                     )
                 }
