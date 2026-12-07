@@ -411,6 +411,8 @@ private fun implicitVisibility(symbol: KaDeclarationSymbol): KaSymbolVisibility 
  *
  * The primary constructor of an `actual` annotation or value class is `actual` without the modifier being written in source code, so
  * the modifier is not rendered for it.
+ *
+ * @see org.jetbrains.kotlin.fir.builder.AbstractRawFirBuilder.isImplicitlyActual
  */
 context(session: KaSession)
 internal fun hasActualModifier(constructor: KaConstructorSymbol): Boolean {
