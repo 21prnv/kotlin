@@ -320,7 +320,7 @@ internal class SpecialAccessLowering(
     }
 
     private fun IrBuilderWithScope.coerceToUnboxed(expression: IrExpression): IrCall =
-        irCall(symbols.unsafeCoerceIntrinsic).apply {
+        irCall(symbols.unsafeCoerceToUnboxedIntrinsic).apply {
             typeArguments[0] = expression.type
             typeArguments[1] = expression.type.unboxInlineClass()
             arguments[0] = expression
