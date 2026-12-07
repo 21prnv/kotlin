@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.fir.symbols.SyntheticSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirSyntheticPropertySymbol
+import org.jetbrains.kotlin.fir.types.ConeClassLikeLookupTag
 import org.jetbrains.kotlin.fir.types.ConeIntersectionType
 import org.jetbrains.kotlin.fir.unwrapUseSiteSubstitutionOverrides
 import org.jetbrains.kotlin.utils.addToStdlib.requireIsInstance
@@ -112,8 +113,7 @@ internal val FirCallableSymbol<*>.isDeclarationSiteFakeOverride: Boolean
     }
 
 /**
- * Whether this property comes from the synthetic properties scope of a class and all its accessors are
- * [declaration-site fake overrides][isDeclarationSiteFakeOverride] in that class.
+ * Whether this property comes from the synthetic properties scope, and the class that contains it declares neither of its accessors.
  *
  * Such a property is contained in that class, but it's the property of a superclass, e.g., `foo` in the scope of `Derived`:
  *
@@ -129,9 +129,22 @@ internal val FirCallableSymbol<*>.isDeclarationSiteFakeOverride: Boolean
  * A property from the member scope of a Java class is the property of that class, whichever accessors it has.
  */
 internal val FirSyntheticPropertySymbol.isFakeOverride: Boolean
-    get() = this is SyntheticSymbol &&
-            getterSymbol?.delegateFunctionSymbol?.isDeclarationSiteFakeOverride == true &&
-            setterSymbol?.delegateFunctionSymbol?.isDeclarationSiteFakeOverride != false
+    get() {
+        if (this !is SyntheticSymbol) return false
+        val getter = getterSymbol?.delegateFunctionSymbol ?: return false
+        val setter = setterSymbol?.delegateFunctionSymbol
+
+        // The class of the getter contains the property
+        val containingClass = getter.containingClassLookupTag() ?: return false
+        return getter.isDeclarationSiteFakeOverride && setter?.isDeclaredIn(containingClass) != true
+    }
+
+/**
+ * Returns whether the class with [classLookupTag] declares this callable. A callable that the class inherits is a
+ * [fake override][isDeclarationSiteFakeOverride] in it or a member of its superclass.
+ */
+private fun FirCallableSymbol<*>.isDeclaredIn(classLookupTag: ConeClassLikeLookupTag): Boolean =
+    containingClassLookupTag() == classLookupTag && !isDeclarationSiteFakeOverride
 
 internal inline fun <reified D : FirCallableDeclaration> Collection<FirCallableSymbol<*>>.findDeclarationWithSignatureBySymbols(
     signature: FirCallableSignature,
