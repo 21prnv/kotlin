@@ -47,6 +47,7 @@ import org.jetbrains.kotlin.ir.expressions.*
 import org.jetbrains.kotlin.ir.expressions.impl.*
 import org.jetbrains.kotlin.ir.symbols.*
 import org.jetbrains.kotlin.ir.symbols.impl.IrSimpleFunctionSymbolImpl
+import org.jetbrains.kotlin.ir.symbols.impl.IrValueParameterSymbolImpl
 import org.jetbrains.kotlin.ir.symbols.impl.IrVariableSymbolImpl
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.types.impl.IrSimpleTypeImpl
@@ -1563,73 +1564,22 @@ abstract class AbstractComposeLowering(
             source = original,
             target = newFunction
         )
+        val remapParameters = original.parameters.associate { it.symbol to IrValueParameterSymbolImpl() }
         newFunction.parameters = original.parameters.map {
-            when (it.kind) {
-                IrParameterKind.ExtensionReceiver,
-                IrParameterKind.DispatchReceiver,
-                    -> {
-                    it.copyWithNewTypeParams(original, newFunction)
-                }
-                IrParameterKind.Context,
-                IrParameterKind.Regular,
-                    -> {
-                    val name = dexSafeName(it.name)
-                    it.copyTo(
-                        newFunction,
-                        name = name,
-                        type = it.type.remapTypeParameters(original, newFunction),
-                        // remapping the type parameters explicitly
-                        defaultValue = if (copyDefaultValues) {
-                            it.defaultValue?.copyWithNewTypeParams(original, newFunction)
-                        } else {
-                            null
-                        }
-                    ).also { newParam -> newParam.copyAttributes(it) }
-                }
+            val name = when (it.kind) {
+                IrParameterKind.ExtensionReceiver, IrParameterKind.DispatchReceiver -> it.name
+                IrParameterKind.Context, IrParameterKind.Regular -> dexSafeName(it.name)
             }
-        }
-
-        if (copyDefaultValues) {
-            newFunction.parameters.forEach {
-                it.defaultValue?.transformDefaultValue(
-                    originalFunction = original,
-                    newFunction = newFunction
-                )
-            }
+            it.copyTo(
+                newFunction,
+                name = name,
+                defaultValue = it.defaultValue.takeIf { copyDefaultValues },
+                remapDefaultValueSymbolMap = remapParameters
+            ).also { newParam -> newParam.copyAttributes(it) }
         }
     }
 
-    /**
-     *  Expressions for default values can use other parameters.
-     *  In such cases we need to ensure that default values expressions use parameters of the new
-     *  function (new/copied value parameters).
-     *
-     *  Example:
-     *  fun Foo(a: String, b: String = a) {...}
-     */
-    private fun IrExpressionBody.transformDefaultValue(
-        originalFunction: IrFunction,
-        newFunction: IrFunction,
-    ) {
-        transformChildrenVoid(object : IrElementTransformerVoid() {
-            override fun visitGetValue(expression: IrGetValue): IrExpression {
-                val original = super.visitGetValue(expression)
-                val parameter =
-                    (expression.symbol.owner as? IrValueParameter) ?: return original
 
-                val parameterIndex = parameter.indexInParameters
-                if (parameter.parent != originalFunction) {
-                    return super.visitGetValue(expression)
-                }
-                return IrGetValueImpl(
-                    expression.startOffset,
-                    expression.endOffset,
-                    newFunction.parameters[parameterIndex].symbol,
-                    expression.origin
-                )
-            }
-        })
-    }
 
     protected var IrDeclaration.composeMetadata: ComposeMetadata?
         get() {
@@ -1844,31 +1794,6 @@ fun FqName.topLevelName() =
 
 private fun IrClass.isSubclassOf(classId: ClassId) =
     superTypes.any { it.classOrNull?.owner?.classId == classId }
-
-internal inline fun <reified T : IrElement> T.copyWithNewTypeParams(
-    source: IrFunction,
-    target: IrFunction,
-): T {
-    val typeParamsAwareSymbolRemapper = object : DeepCopySymbolRemapper() {
-        init {
-            for ([orig, new] in source.typeParameters.zip(target.typeParameters)) {
-                typeParameters[orig.symbol] = new.symbol
-            }
-        }
-    }
-    val typeRemapper = DeepCopyTypeRemapper(typeParamsAwareSymbolRemapper)
-    val typeParamRemapper = object : TypeRemapper by typeRemapper {
-        override fun remapType(type: IrType): IrType {
-            return typeRemapper.remapType(type.remapTypeParameters(source, target))
-        }
-    }
-
-    val deepCopy = DeepCopyPreservingMetadata(typeParamsAwareSymbolRemapper, typeParamRemapper)
-    typeRemapper.deepCopy = deepCopy
-
-    acceptVoid(typeParamsAwareSymbolRemapper)
-    return transform(deepCopy, null).patchDeclarationParents(target) as T
-}
 
 fun IrType.isSyntheticComposableFunction() =
     classOrNull?.owner?.let {
