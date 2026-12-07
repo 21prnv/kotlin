@@ -311,6 +311,13 @@ class KotlinContractRenderer(
         printer.append("param(").append(valueParameterReference.parameterIndex.toString()).append(")")
     }
 
+    override fun visitBooleanValueParameterReference(
+        booleanValueParameterReference: KtBooleanValueParameterReference<KotlinTypeBean, Nothing?>,
+        data: Nothing?,
+    ) {
+        printer.append("bparam(").append(booleanValueParameterReference.parameterIndex.toString()).append(")")
+    }
+
 
     override fun visitReturnsResultOfEffectDeclaration(
         returnsResultOfEffect: KtReturnsResultOfDeclaration<KotlinTypeBean, Nothing?>,
