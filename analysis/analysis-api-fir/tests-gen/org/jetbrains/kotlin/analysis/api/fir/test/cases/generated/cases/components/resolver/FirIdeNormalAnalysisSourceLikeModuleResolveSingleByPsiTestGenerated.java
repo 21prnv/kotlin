@@ -507,6 +507,12 @@ public class FirIdeNormalAnalysisSourceLikeModuleResolveSingleByPsiTestGenerated
   }
 
   @Test
+  @TestMetadata("enumEntryTypeReference.kt")
+  public void testEnumEntryTypeReference() {
+    run("enumEntryTypeReference.kt");
+  }
+
+  @Test
   @TestMetadata("EnumValues.kt")
   public void testEnumValues() {
     run("EnumValues.kt");
