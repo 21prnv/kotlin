@@ -138,7 +138,11 @@ internal class DokkaSourceSetBuilder(
 
 @DokkaConfigurationDsl
 internal class KdFiltersBuilder(
-    var visibilities: Set<KdVisibility> = setOf(KdVisibility.PUBLIC, KdVisibility.PROTECTED)
+    var visibilities: Set<KdVisibility> = setOf(
+        KdVisibility.PUBLIC,
+        KdVisibility.PROTECTED,
+        KdVisibility.PACKAGE_PROTECTED
+    ),
 ) {
     public fun build(): KdAnalyzerFilters = KdAnalyzerFilters(visibilities)
 }
