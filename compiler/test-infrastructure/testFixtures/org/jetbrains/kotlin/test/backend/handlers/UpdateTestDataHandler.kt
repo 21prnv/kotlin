@@ -37,7 +37,7 @@ private val updateTestData = enabled || System.getProperty("kotlin.test.update.t
  *
  * Test data files of managed tests that their managed assertions write (see
  * [ManagedTestData.isWriteTarget][org.jetbrains.kotlin.test.services.ManagedTestData.isWriteTarget]) are left to `updateTestData`: outside
- * the test data manager, the failure of such a file says so.
+ * the test data manager, a failure of such a file that reaches this handler says so.
  *
  * For example, if you want to update IR text test data by K2 with the JVM backend, you need to run:
  * ```
@@ -73,9 +73,9 @@ class UpdateTestDataHandler(
 
 /**
  * This failure with a note that `kotlin.test.update.test.data` didn't write its file, a test data file of a managed test, or `null` if the
- * flag would have written nothing: the file isn't managed or already has the actual content, e.g., a missing golden file that a plain run
- * created. The note goes into the failure itself, so that a later suppressor drops both. The test data manager reports such files itself,
- * so its runs get no note.
+ * flag skipped nothing: the file isn't managed or already has the actual content, e.g., a missing golden file that a plain run created.
+ * The note goes into the failure itself, so that a later suppressor drops both. The test data manager reports such files itself, so its
+ * runs get no note.
  */
 private fun AssertionFailedError.withSkippedManagedFileNote(managedTestData: ManagedTestData): AssertionFailedError? {
     if (TestDataManagerMode.currentModeOrNull != null) return null
