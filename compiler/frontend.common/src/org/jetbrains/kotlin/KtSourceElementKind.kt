@@ -820,11 +820,12 @@ sealed class KtFakeSourceElementKind(final override val shouldSkipErrorTypeRepor
      *
      * The sealed subclasses cover the different kinds of script configuration entries that produce FIR declarations or receivers.
      */
-    sealed class ScriptParameter : KtFakeSourceElementKind() {
+    sealed class ScriptParameter(shouldSkipErrorTypeReporting: Boolean = false) : KtFakeSourceElementKind(shouldSkipErrorTypeReporting) {
         /**
-         * A receiver parameter generated from the base class configuration.
+         * A receiver parameter generated from the base class configuration. Its type ref to the base class has the same source, and errors
+         * on it are not reported.
          */
-        object BaseClassReceiverParameter : ScriptParameter()
+        object BaseClassReceiverParameter : ScriptParameter(shouldSkipErrorTypeReporting = true)
 
         /**
          * A parameter generated from a base class constructor value parameter.
