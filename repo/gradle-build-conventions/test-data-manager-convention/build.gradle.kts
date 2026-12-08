@@ -55,7 +55,7 @@ testing {
                     environment("GRADLE_USER_HOME", gradle.gradleUserHomeDir.absolutePath)
                     // The builds of the test get the remote build cache and the version of this build; without them, they
                     // compile everything they need on CI from scratch
-                    for (name in listOf("kotlin.build.scan.url", "kotlin.build.cache.url", "build.number")) {
+                    for (name in listOf("kotlin.build.scan.url", "kotlin.build.cache.url", "build.number", "deployVersion")) {
                         providers.gradleProperty(name).orNull?.let { environment("ORG_GRADLE_PROJECT_$name", it) }
                     }
                 }
