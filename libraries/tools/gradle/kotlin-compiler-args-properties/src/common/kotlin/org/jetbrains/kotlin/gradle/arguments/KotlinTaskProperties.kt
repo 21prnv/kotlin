@@ -7,8 +7,9 @@ package org.jetbrains.kotlin.gradle.arguments
 
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.ProviderFactory
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.dsl.*
 
+@Suppress("DEPRECATION") // The type of the compiler options' properties
 class KotlinTaskProperties(
     private val providerFactory: ProviderFactory,
 ) {

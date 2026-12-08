@@ -74,10 +74,12 @@ class GradleKotlinCompilerArgumentsPlugin @Inject constructor(
         }
     }
 
+    @Suppress("DEPRECATION") // The type of the compiler options' properties
     private fun Project.projectLevelLanguageVersion(): Provider<KotlinVersion> {
         return extensions.projectCompilerOptions()?.languageVersion ?: providers.provider { null }
     }
 
+    @Suppress("DEPRECATION") // The type of the compiler options' properties
     private fun Project.projectLevelApiVersion(): Provider<KotlinVersion> {
         return extensions.projectCompilerOptions()?.apiVersion ?: providers.provider { null }
     }

@@ -83,10 +83,12 @@ internal object KotlinCompilationCompilerOptionsFromTargetConfigurator : KotlinC
     }
 
     /** API does not exceed LV, same default in toLanguageVersionSettings next to [org.jetbrains.kotlin.cli.common.arguments.CommonCompilerArgumentsConfigurator]. */
+    @Suppress("DEPRECATION") // The type of the compiler options' properties
     private fun defaultApiLevel(compilerLevel: KotlinVersion, languageLevel: KotlinVersion): KotlinVersion =
         minOf(compilerLevel, languageLevel)
 
     /** Empty on KGP's or unknown level, then compiler uses its LATEST_STABLE, see [org.jetbrains.kotlin.cli.common.arguments.CommonCompilerArgumentsConfigurator]. */
+    @Suppress("DEPRECATION") // The type of the compiler options' properties
     private fun Project.compilerVersionLanguageLevel(): Provider<KotlinVersion> =
         kotlinExtension.compilerVersion.mapOrNull(providers) { compilerVersion ->
             KotlinVersion.entries
