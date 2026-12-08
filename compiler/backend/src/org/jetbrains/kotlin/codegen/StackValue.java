@@ -9,6 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.kotlin.codegen.state.KotlinTypeMapper;
 import org.jetbrains.kotlin.codegen.state.KotlinTypeMapperBase;
+import org.jetbrains.kotlin.codegen.state.KotlinTypeMapperKt;
 import org.jetbrains.kotlin.ir.declarations.IrClass;
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationsKt;
 import org.jetbrains.kotlin.ir.types.IrType;
@@ -296,6 +297,7 @@ public abstract class StackValue {
     private static boolean isUnboxedInlineClass(
             @NotNull IrType irType, @NotNull Type actualType, @NotNull KotlinTypeMapperBase typeMapper
     ) {
+        if (KotlinTypeMapperKt.unboxInlineClassOrNull(irType, false) == null) return false;
         return KotlinTypeMapper.mapUnderlyingTypeOfInlineClassType(irType, typeMapper).equals(actualType);
     }
 
