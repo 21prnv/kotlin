@@ -82,6 +82,7 @@ dependencies {
     testFixturesImplementation(testFixtures(project(":generators:test-generator")))
     testFixturesApi(testFixtures(project(":compiler:test-infrastructure-utils")))
     testFixturesImplementation(testFixtures(project(":compiler:test-infrastructure")))
+    testFixturesImplementation(testFixtures(project(":compiler:tests-compiler-utils")))
     testImplementation(intellijCore())
     testImplementation(libs.junit.jupiter.params)
 }
