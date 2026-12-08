@@ -53,7 +53,11 @@ class PhasedPipelineChecker(
 
         val (suppressibleFailures, nonSuppressibleFailures, hasFailuresInNonLeafModule, hasNonSuppressibleFailuresFromFacade) =
             sortFailures(failedAssertions, targetedPhase)
-        demoteNewVariant(failedAssertions, targetedPhase)
+        demoteNewVariant(
+            failedAssertions = failedAssertions,
+            targetedPhase = targetedPhase,
+            expectedFailures = suppressibleFailures,
+        )
 
         return nonSuppressibleFailures + when {
             suppressibleFailures.isEmpty() && !hasNonSuppressibleFailuresFromFacade && !hasFailuresInNonLeafModule -> checkPhaseConsistency()
@@ -66,12 +70,17 @@ class PhasedPipelineChecker(
      * at on compilation errors, if it is earlier than [targetedPhase]. Such a variant copies the phase of the test data it falls back to,
      * so nobody chose it, while an intended error in existing test data needs its phase set by hand. The test still fails: its rerun
      * reads the variant, so its outputs follow the variant, e.g., the file name in the FIR dump.
+     *
+     * @param expectedFailures the failures expected at [targetedPhase]
      */
-    private fun demoteNewVariant(failedAssertions: List<WrappedException>, targetedPhase: TestPhase) {
+    private fun demoteNewVariant(
+        failedAssertions: List<WrappedException>,
+        targetedPhase: TestPhase,
+        expectedFailures: List<WrappedException>,
+    ) {
         val managedTestData = testServices.managedTestData ?: return
         val stopPhase = failedAssertions.mapNotNull { it.stopPhase }.minOrNull()?.takeIf { it < targetedPhase } ?: return
-        val expectedFailures = sortFailures(failedAssertions, targetedPhase).suppressibleFailures.toSet()
-        val newlyExpectedFailures = sortFailures(failedAssertions, stopPhase).suppressibleFailures - expectedFailures
+        val newlyExpectedFailures = sortFailures(failedAssertions, stopPhase).suppressibleFailures - expectedFailures.toSet()
         // Not, e.g., a crash, which fails the test at any phase, a failed check of the compiler's output, e.g., by a verifier, or a check
         // of the test data after all modules, e.g., of an unused `IGNORE_FIR_DIAGNOSTICS`
         val stoppedOnCompilationErrors = newlyExpectedFailures.isNotEmpty() && newlyExpectedFailures.all {
