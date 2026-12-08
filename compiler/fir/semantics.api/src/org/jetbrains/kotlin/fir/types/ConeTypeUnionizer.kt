@@ -85,6 +85,8 @@ private fun ConeKotlinType.isBoundedByRichErrorIgnoringNullability(session: FirS
  * If the first component is a nullable or flexible error component,
  * returns `Nothing` with the nullability and attributes of the first component,
  * e.g., `@A Nothing?` for `@A E1? | E2`.
+ *
+ * If the first component is a non-nullable error component, returns `Nothing`.
  */
 fun ConeUnionType.nonErrorComponent(session: FirSession): ConeKotlinType {
     val first = components.first()
@@ -105,6 +107,8 @@ fun ConeUnionType.nonErrorComponent(session: FirSession): ConeKotlinType {
  *  If the first component is a nullable or flexible error component,
  * returns `Nothing` with the nullability and attributes of the first component,
  * e.g., `@A Nothing?` for `@A E1? | E2`.
+ *
+ * If the first component is a non-nullable error component, returns `Nothing`.
  */
 context(sessionHolder: SessionHolder)
 fun ConeUnionType.nonErrorComponent(): ConeKotlinType {
