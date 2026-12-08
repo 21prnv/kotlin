@@ -1,7 +1,7 @@
 KT element: KtClass
 KT element text:
 public final class Aliases public constructor() {
-    public typealias Errs = kotlin.Nothing | test.Foo | test.Bar
+    public typealias Errs = test.Foo | test.Bar
 
     public typealias Res<T> = kotlin.collections.List<T> | test.Foo
 
@@ -25,7 +25,7 @@ FIR element rendered:
 public final [ResolvedTo(BODY_RESOLVE)] class Aliases : R|kotlin/Any| {
     public final [ResolvedTo(BODY_RESOLVE)] typealias AnnotatedRes = R|@R|test/Ann|()  union(@R|test/Ann|()  kotlin/String | test/Foo)|
 
-    public final [ResolvedTo(BODY_RESOLVE)] typealias Errs = R|union(kotlin/Nothing | test/Foo | test/Bar)|
+    public final [ResolvedTo(BODY_RESOLVE)] typealias Errs = R|union(test/Foo | test/Bar)|
 
     public final [ResolvedTo(BODY_RESOLVE)] typealias ErrsAlias = R|test/Aliases.Errs|
 

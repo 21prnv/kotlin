@@ -1,9 +1,9 @@
 KT element: KtClass
 KT element text:
 public interface AliasUsages {
-    public abstract fun errs(): (kotlin.Nothing | test.Foo | test.Bar) /* from: test.Errs */
+    public abstract fun errs(): (test.Foo | test.Bar) /* from: test.Errs */
 
-    public abstract fun nullableErrs(): (kotlin.Nothing? | test.Foo | test.Bar) /* from: test.Errs? */
+    public abstract fun nullableErrs(): (test.Foo? | test.Bar) /* from: test.Errs? */
 
     public abstract fun res(r: (kotlin.collections.List<kotlin.String> | test.Foo) /* from: test.Res<kotlin.String> */): (kotlin.collections.List<kotlin.String /* from: test.S */> | test.Foo) /* from: test.Res<kotlin.String /* from: test.S */> */
 
@@ -47,11 +47,11 @@ public interface AliasUsages {
 
     public abstract fun aliasOfAliases(): (kotlin.String /* from: test.S */ | test.Foo | test.Bar) /* from: test.SErrs */
 
-    public abstract fun aliasToAlias(): (kotlin.Nothing | test.Foo | test.Bar) /* from: test.ErrsAlias */
+    public abstract fun aliasToAlias(): (test.Foo | test.Bar) /* from: test.ErrsAlias */
 
     public abstract fun aliasInUnion(): kotlin.String | test.Foo | test.Bar
 
-    public abstract fun nullableAliasInUnion(): kotlin.Nothing? | test.Foo | test.Bar | test.Baz
+    public abstract fun nullableAliasInUnion(): test.Foo? | test.Bar | test.Baz
 
     public abstract fun nullablePrimaryAlias(): (kotlin.Int? | test.Foo) /* from: test.NullableRes */
 
@@ -69,7 +69,7 @@ public abstract [ResolvedTo(BODY_RESOLVE)] [IsNewPlaceForBodyGeneration=true] in
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun aliasOfAliases(): R|{test/SErrs=} union({test/S=} kotlin/String | test/Foo | test/Bar)|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun aliasToAlias(): R|{test/ErrsAlias=} union(kotlin/Nothing | test/Foo | test/Bar)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun aliasToAlias(): R|{test/ErrsAlias=} union(test/Foo | test/Bar)|
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun annotatedAlias([ResolvedTo(BODY_RESOLVE)] l: R|{@R|test/Ann|()  test/L<kotlin/String>=} @R|test/Ann|()  kotlin/collections/List<kotlin/String>|): R|kotlin/Unit|
 
@@ -89,7 +89,7 @@ public abstract [ResolvedTo(BODY_RESOLVE)] [IsNewPlaceForBodyGeneration=true] in
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun contextInAliasArgument([ResolvedTo(BODY_RESOLVE)] l: R|{test/L<context(kotlin/String) () -> kotlin/Unit>=} kotlin/collections/List<context(kotlin/String) () -> kotlin/Unit>|): R|kotlin/Unit|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun errs(): R|{test/Errs=} union(kotlin/Nothing | test/Foo | test/Bar)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun errs(): R|{test/Errs=} union(test/Foo | test/Bar)|
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun extensionFunctionAlias([ResolvedTo(BODY_RESOLVE)] f: R|{@ExtensionFunctionType test/ExtensionFunction=} kotlin/String.() -> kotlin/Unit|): R|kotlin/Unit|
 
@@ -105,9 +105,9 @@ public abstract [ResolvedTo(BODY_RESOLVE)] [IsNewPlaceForBodyGeneration=true] in
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun nestedRes([ResolvedTo(BODY_RESOLVE)] r: R|{test/Res<{test/Res<kotlin/Int>=} union(kotlin/collections/List<kotlin/Int> | test/Foo)>=} union(kotlin/collections/List<{test/Res<kotlin/Int>=} union(kotlin/collections/List<kotlin/Int> | test/Foo)> | test/Foo)|): R|kotlin/Unit|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun nullableAliasInUnion(): R|union(kotlin/Nothing? | test/Foo | test/Bar | test/Baz)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun nullableAliasInUnion(): R|union(test/Foo? | test/Bar | test/Baz)|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun nullableErrs(): R|{test/Errs?=} union(kotlin/Nothing? | test/Foo | test/Bar)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun nullableErrs(): R|{test/Errs?=} union(test/Foo? | test/Bar)|
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun nullablePrimaryAlias(): R|{test/NullableRes=} union(kotlin/Int? | test/Foo)|
 

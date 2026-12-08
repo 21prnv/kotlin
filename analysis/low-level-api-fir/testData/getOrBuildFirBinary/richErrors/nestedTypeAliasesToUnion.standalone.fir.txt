@@ -1,7 +1,7 @@
 KT element: KtClass
 KT element text:
 public final class Aliases public constructor() {
-    public typealias Errs = kotlin.Nothing | test.Foo | test.Bar
+    public typealias Errs = test.Foo | test.Bar
 
     public typealias Res<T> = kotlin.collections.List<T> | test.Foo
 
@@ -25,7 +25,7 @@ FIR element rendered:
 public final [ResolvedTo(BODY_RESOLVE)] class Aliases : R|kotlin/Any| {
     public [ResolvedTo(BODY_RESOLVE)] [ContainingClassKey=Aliases] constructor(): R|test/Aliases|
 
-    public final [ResolvedTo(BODY_RESOLVE)] typealias Errs = R|union(kotlin/Nothing | test/Foo | test/Bar)|
+    public final [ResolvedTo(BODY_RESOLVE)] typealias Errs = R|union(test/Foo | test/Bar)|
 
     public final [ResolvedTo(BODY_RESOLVE)] typealias Res<[ResolvedTo(BODY_RESOLVE)] T> = R|union(kotlin/collections/List<T> | test/Foo)|
 
@@ -33,11 +33,11 @@ public final [ResolvedTo(BODY_RESOLVE)] class Aliases : R|kotlin/Any| {
 
     public final [ResolvedTo(BODY_RESOLVE)] typealias SErrs = R|union({test/Aliases.S=} kotlin/String | test/Foo | test/Bar)|
 
-    public final [ResolvedTo(BODY_RESOLVE)] typealias ErrsAlias = R|{test/Aliases.Errs=} union(kotlin/Nothing | test/Foo | test/Bar)|
+    public final [ResolvedTo(BODY_RESOLVE)] typealias ErrsAlias = R|{test/Aliases.Errs=} union(test/Foo | test/Bar)|
 
     public final [ResolvedTo(BODY_RESOLVE)] typealias NullableRes = R|union(kotlin/Int? | test/Foo)|
 
-    public final [ResolvedTo(BODY_RESOLVE)] typealias NullableErrs = R|{test/Aliases.Errs?=} union(kotlin/Nothing? | test/Foo | test/Bar)|
+    public final [ResolvedTo(BODY_RESOLVE)] typealias NullableErrs = R|{test/Aliases.Errs?=} union(test/Foo? | test/Bar)|
 
     public final [ResolvedTo(BODY_RESOLVE)] typealias FunctionRes = R|union(suspend () -> kotlin/Unit | test/Foo)|
 

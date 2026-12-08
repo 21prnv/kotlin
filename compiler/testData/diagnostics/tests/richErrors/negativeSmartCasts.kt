@@ -80,5 +80,9 @@ fun upperSmartCastStableLowerUnstable(x: Any) {
     x<!UNSAFE_CALL!>.<!>length
 }
 
+fun narrow(x: E1? | O1): O1? {
+    if (x is E1) return null
+    return x
+}
 
 /* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration, ifExpression, isExpression, smartcast */

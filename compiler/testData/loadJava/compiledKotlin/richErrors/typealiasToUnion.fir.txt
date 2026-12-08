@@ -1,10 +1,10 @@
-public final fun f1(): R|{test/Errs=} union(kotlin/Nothing | test/Foo | test/Bar)|
+public final fun f1(): R|{test/Errs=} union(test/Foo | test/Bar)|
 
 public final fun f2(): R|{test/Res<kotlin/String>=} union(kotlin/collections/List<kotlin/String> | test/Foo)|
 
 public final fun f3(): R|{test/Res<{test/S=} kotlin/String>=} union(kotlin/collections/List<{test/S=} kotlin/String> | test/Foo)|
 
-public final fun f4(): R|{test/Errs?=} union(kotlin/Nothing? | test/Foo | test/Bar)|
+public final fun f4(): R|{test/Errs?=} union(test/Foo? | test/Bar)|
 
 public final fun f5(x: R|{test/Res<kotlin/Int>?=} union(kotlin/collections/List<kotlin/Int>? | test/Foo)|): R|union(kotlin/String | test/Foo | test/Bar)|
 
@@ -25,7 +25,7 @@ public final error class Bar : R|kotlin/RichError| {
 
 }
 
-public final typealias Errs = R|union(kotlin/Nothing | test/Foo | test/Bar)|
+public final typealias Errs = R|union(test/Foo | test/Bar)|
 
 public final error class Foo : R|kotlin/RichError| {
     public open operator fun equals(other: R|kotlin/Any?|): R|kotlin/Boolean|

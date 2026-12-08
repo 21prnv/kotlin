@@ -19,9 +19,9 @@ public interface Primaries {
 
     public abstract fun extensionFunctionTypePrimary(): (kotlin.String.(kotlin.Int) -> kotlin.Unit) | test.Foo
 
-    public abstract fun errorsOnly(): kotlin.Nothing | test.Foo | test.Bar
+    public abstract fun errorsOnly(): test.Foo | test.Bar
 
-    public abstract fun nullableErrorsOnly(): kotlin.Nothing? | test.Foo | test.Bar
+    public abstract fun nullableErrorsOnly(): test.Foo? | test.Bar
 
     public abstract fun severalErrors(): kotlin.Int | test.Foo | test.Bar
 
@@ -29,7 +29,7 @@ public interface Primaries {
 
     public abstract fun <E : kotlin.RichError> typeParameterError(e: E): kotlin.String | E | test.Foo
 
-    public abstract fun <E : kotlin.RichError> typeParameterErrorOnly(e: E): kotlin.Nothing | E | test.Foo
+    public abstract fun <E : kotlin.RichError> typeParameterErrorOnly(e: E): E | test.Foo
 }
 FIR element: FirRegularClassImpl
 
@@ -53,9 +53,9 @@ public abstract [ResolvedTo(BODY_RESOLVE)] [IsNewPlaceForBodyGeneration=true] in
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun extensionFunctionTypePrimary(): R|union(kotlin/String.(kotlin/Int) -> kotlin/Unit | test/Foo)|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun errorsOnly(): R|union(kotlin/Nothing | test/Foo | test/Bar)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun errorsOnly(): R|union(test/Foo | test/Bar)|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun nullableErrorsOnly(): R|union(kotlin/Nothing? | test/Foo | test/Bar)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun nullableErrorsOnly(): R|union(test/Foo? | test/Bar)|
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun severalErrors(): R|union(kotlin/Int | test/Foo | test/Bar)|
 
@@ -63,6 +63,6 @@ public abstract [ResolvedTo(BODY_RESOLVE)] [IsNewPlaceForBodyGeneration=true] in
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun <[ResolvedTo(BODY_RESOLVE)] E : R|kotlin/RichError|> typeParameterError([ResolvedTo(BODY_RESOLVE)] e: R|E|): R|union(kotlin/String | E | test/Foo)|
 
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun <[ResolvedTo(BODY_RESOLVE)] E : R|kotlin/RichError|> typeParameterErrorOnly([ResolvedTo(BODY_RESOLVE)] e: R|E|): R|union(kotlin/Nothing | E | test/Foo)|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun <[ResolvedTo(BODY_RESOLVE)] E : R|kotlin/RichError|> typeParameterErrorOnly([ResolvedTo(BODY_RESOLVE)] e: R|E|): R|union(E | test/Foo)|
 
 }

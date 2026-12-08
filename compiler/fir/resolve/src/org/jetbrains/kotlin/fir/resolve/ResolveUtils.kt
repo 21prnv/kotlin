@@ -631,7 +631,7 @@ fun BodyResolveComponents.transformExpressionUsingSmartcastInfo(
 context(holder: SessionHolder)
 private fun ConeUnionType.subtract(lowerTypes: List<ConeKotlinType>): ConeKotlinType {
     return ConeTypeUnionizer.unionize(
-        components.filterNot { type -> lowerTypes.any { type.isSubtypeOf(it) } },
+        ([nonErrorComponent()] + errorComponents()).filterNot { type -> lowerTypes.any { type.isSubtypeOf(it) } },
         attributes,
         holder.session.typeContext,
     )
@@ -684,7 +684,8 @@ fun FirSafeCallExpression.propagateTypeFromQualifiedAccessAfterNullCheck(
             when (kind) {
                 NullSafe -> type.withNullability(nullable = true, session.typeContext)
                 ErrorSafe -> {
-                    val richErrors = receiver.resolvedType.unionSuperTypeOrNull(session)?.errorComponents(session) ?: [StandardTypes.RichError]
+                    val richErrors =
+                        receiver.resolvedType.unionSuperTypeOrNull(session)?.errorComponents(session) ?: [StandardTypes.RichError]
                     ConeTypeUnionizer.unionize([type] + richErrors, attributes = ConeAttributes.Empty, session.typeContext)
                 }
             }

@@ -6,6 +6,10 @@ public final fun foo3(): R|@R|test/Ann|()  union(@R|test/Ann|()  suspend () -> k
 
 public final fun <T> foo4(t: R|T & Any|): R|@R|test/Ann|()  union(@R|test/Ann|()  T & Any | test/Foo | test/Bar)|
 
+public final fun foo5(): R|union(@R|test/Ann|()  test/Foo? | test/Bar)|
+
+public final fun foo6(): R|union(test/Foo? | @R|test/Ann|()  test/Foo | test/Bar)|
+
 @R|kotlin/annotation/Target|(allowedTargets = <collectionLiteralCall>(kotlin/annotation/AnnotationTarget.TYPE)) public final annotation class Ann : R|kotlin/Annotation| {
     public constructor(): R|test/Ann|
 

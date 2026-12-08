@@ -7,7 +7,7 @@ public interface TypeReferences {
 
     public abstract fun nullableUnion(p: kotlin.String? /* from: test.S? */ | test.Foo): kotlin.Unit
 
-    public abstract fun aliasToUnion(p: (kotlin.Nothing | test.Foo | test.Bar) /* from: test.Errs */, q: (kotlin.collections.List<kotlin.String /* from: test.S */> | test.Foo) /* from: test.Res<kotlin.String /* from: test.S */> */): kotlin.Unit
+    public abstract fun aliasToUnion(p: (test.Foo | test.Bar) /* from: test.Errs */, q: (kotlin.collections.List<kotlin.String /* from: test.S */> | test.Foo) /* from: test.Res<kotlin.String /* from: test.S */> */): kotlin.Unit
 
     public abstract fun <T> typeParameterComponent(p: T | test.Foo): kotlin.collections.Map<kotlin.String /* from: test.S */, T | test.Foo>
 }
@@ -15,7 +15,7 @@ FIR element: FirRegularClassImpl
 
 FIR element rendered:
 public abstract [ResolvedTo(BODY_RESOLVE)] [IsNewPlaceForBodyGeneration=true] interface TypeReferences : R|kotlin/Any| {
-    public abstract [ResolvedTo(BODY_RESOLVE)] fun aliasToUnion([ResolvedTo(BODY_RESOLVE)] p: R|{test/Errs=} union(kotlin/Nothing | test/Foo | test/Bar)|, [ResolvedTo(BODY_RESOLVE)] q: R|{test/Res<{test/S=} kotlin/String>=} union(kotlin/collections/List<{test/S=} kotlin/String> | test/Foo)|): R|kotlin/Unit|
+    public abstract [ResolvedTo(BODY_RESOLVE)] fun aliasToUnion([ResolvedTo(BODY_RESOLVE)] p: R|{test/Errs=} union(test/Foo | test/Bar)|, [ResolvedTo(BODY_RESOLVE)] q: R|{test/Res<{test/S=} kotlin/String>=} union(kotlin/collections/List<{test/S=} kotlin/String> | test/Foo)|): R|kotlin/Unit|
 
     public abstract [ResolvedTo(BODY_RESOLVE)] fun components([ResolvedTo(BODY_RESOLVE)] p: R|union({test/S=} kotlin/String | test/Foo)|): R|union(kotlin/String | test/Foo | test/Bar)|
 
@@ -44,8 +44,7 @@ kotlin.String? /* from: test.S? */ | test.Foo -> R|union({test/S?=} kotlin/Strin
 kotlin.String? -> R|{test/S?=} kotlin/String?|
 test.Foo -> R|test/Foo|
 kotlin.Unit -> R|kotlin/Unit|
-(kotlin.Nothing | test.Foo | test.Bar) -> R|{test/Errs=} union(kotlin/Nothing | test/Foo | test/Bar)|
-kotlin.Nothing -> R|kotlin/Nothing|
+(test.Foo | test.Bar) -> R|{test/Errs=} union(test/Foo | test/Bar)|
 test.Foo -> R|test/Foo|
 test.Bar -> R|test/Bar|
 (kotlin.collections.List<kotlin.String /* from: test.S */> | test.Foo) -> R|{test/Res<{test/S=} kotlin/String>=} union(kotlin/collections/List<{test/S=} kotlin/String> | test/Foo)|
