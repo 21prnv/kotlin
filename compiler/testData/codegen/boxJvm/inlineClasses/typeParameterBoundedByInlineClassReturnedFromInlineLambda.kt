@@ -5,6 +5,15 @@
 value class W<T>(val t: T)
 
 @JvmInline
+value class V(val s: String)
+
+@JvmInline
+value class I(val x: Int)
+
+@JvmInline
+value class A(val i: I)
+
+@JvmInline
 value class S<T : CharSequence>(val t: T)
 
 inline fun <R> myRun(block: () -> R): R = block()
@@ -17,6 +26,13 @@ fun <T : W<*>> unwrapViaMyRun(w: W<T>): T = myRun { w.t }
 fun <T : W<*>> unwrapNullable(w: W<T>?): T? = Unit.let { w?.t }
 fun <T : S<*>> unwrapBounded(w: W<T>): T = Unit.let { w.t }
 fun <T : Result<*>> unwrapResult(r: Result<T>): T = Unit.let { r.getOrThrow() }
+fun <T : W<*>> passThroughNullableViaMyRun(t: T?): T? = myRun { t }
+fun <T : W<*>, U : T> passThroughNestedViaMyRun(u: U): U = myRun { u }
+fun <T : W<*>, U : T> passThroughNestedNullableViaMyRun(u: U?): U? = myRun { u }
+fun <T : V> passThroughNonNullUnderlyingNullableViaMyRun(t: T?): T? = myRun { t }
+fun <T : V, U : T> passThroughNestedNonNullUnderlyingViaMyRun(u: U): U = myRun { u }
+fun <T : V, U : T> passThroughNestedNonNullUnderlyingNullableViaMyRun(u: U?): U? = myRun { u }
+fun <T : A> passThroughPrimitiveUnderlyingNullableViaMyRun(t: T?): T? = myRun { t }
 
 fun check(name: String, block: () -> Boolean): String? =
     try {
@@ -37,6 +53,13 @@ fun box(): String {
         check("unwrapNullable") { unwrapNullable(nested)?.t == "OK" },
         check("unwrapBounded") { unwrapBounded(W(S("OK"))).t == "OK" },
         check("unwrapResult") { unwrapResult(nestedResult).getOrNull() == 42 },
+        check("passThroughNullableViaMyRun") { passThroughNullableViaMyRun(W("OK"))?.t == "OK" },
+        check("passThroughNestedViaMyRun") { passThroughNestedViaMyRun(W("OK")).t == "OK" },
+        check("passThroughNestedNullableViaMyRun") { passThroughNestedNullableViaMyRun(W("OK"))?.t == "OK" },
+        check("passThroughNonNullUnderlyingNullableViaMyRun") { passThroughNonNullUnderlyingNullableViaMyRun(V("OK"))?.s == "OK" },
+        check("passThroughNestedNonNullUnderlyingViaMyRun") { passThroughNestedNonNullUnderlyingViaMyRun(V("OK")).s == "OK" },
+        check("passThroughNestedNonNullUnderlyingNullableViaMyRun") { passThroughNestedNonNullUnderlyingNullableViaMyRun(V("OK"))?.s == "OK" },
+        check("passThroughPrimitiveUnderlyingNullableViaMyRun") { passThroughPrimitiveUnderlyingNullableViaMyRun(A(I(42)))?.i?.x == 42 },
     )
     return if (failures.isEmpty()) "OK" else failures.joinToString("\n")
 }
