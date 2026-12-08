@@ -6,8 +6,10 @@
 package org.jetbrains.kotlin.gradle.dsl
 
 import org.gradle.api.provider.Provider
+import org.jetbrains.kotlin.buildtools.api.arguments.enums.KotlinVersion
+import org.jetbrains.kotlin.gradle.utils.defaultKotlinVersion
 
 internal val KotlinCommonCompilerOptions.usesK2: Provider<Boolean>
     get() = this.languageVersion
-        .orElse(KotlinVersion.DEFAULT)
-        .map { version -> version >= @Suppress("DEPRECATION") KotlinVersion.KOTLIN_2_0 }
+        .map { version -> version.toBtaKotlinVersion() >= KotlinVersion.V2_0 }
+        .orElse(defaultKotlinVersion >= KotlinVersion.V2_0)

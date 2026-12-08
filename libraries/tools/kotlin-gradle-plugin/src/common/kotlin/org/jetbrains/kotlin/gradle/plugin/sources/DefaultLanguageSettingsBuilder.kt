@@ -9,7 +9,7 @@ import org.gradle.api.Project
 import org.gradle.api.file.FileCollection
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinCommonCompilerOptions
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.dsl.toGradleKotlinVersion
 import org.jetbrains.kotlin.gradle.plugin.*
 import org.jetbrains.kotlin.gradle.tasks.AbstractKotlinCompile
 import org.jetbrains.kotlin.gradle.tasks.AbstractKotlinCompileTool
@@ -34,7 +34,7 @@ internal open class DefaultLanguageSettingsBuilder @Inject constructor(
             project.launch {
                 compilationCompilerOptions.await()
                     .languageVersion
-                    .set(value?.let { KotlinVersion.fromVersion(it) })
+                    .set(value?.let { parseKotlinVersion(it).toGradleKotlinVersion() })
             }
         }
 
@@ -49,7 +49,7 @@ internal open class DefaultLanguageSettingsBuilder @Inject constructor(
             project.launch {
                 compilationCompilerOptions.await()
                     .apiVersion
-                    .set(value?.let { KotlinVersion.fromVersion(it) })
+                    .set(value?.let { parseKotlinVersion(it).toGradleKotlinVersion() })
             }
         }
 
