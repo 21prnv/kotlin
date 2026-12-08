@@ -117,7 +117,7 @@ fun IrAnnotationContainer.getJsFunAnnotation(): String? =
     getAnnotation(jsFunFqName)?.getConstArgument("code")
 
 /**
- * THe type of WasmFunctionImport we have. These are not emitted with any body.
+ * The type of WasmFunctionImport we have. These are not emitted with any body.
  */
 sealed interface WasmFunctionImport {
     /** `@WasmImport` */
