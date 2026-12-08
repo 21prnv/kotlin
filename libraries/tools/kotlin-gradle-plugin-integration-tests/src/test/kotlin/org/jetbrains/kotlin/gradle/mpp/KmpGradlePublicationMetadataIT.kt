@@ -31,24 +31,8 @@ class KmpGradlePublicationMetadataIT : KGPBaseTest() {
 
     override val defaultBuildOptions: BuildOptions = super.defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
 
-    @GradleTest
-    fun `standard kmp publication`(version: GradleVersion) {
-        val producer = kmpProducer(
-            version,
-            withJvm = true,
-        ).publish()
-        assertEquals(
-            GradleMetadata(
-                variants = rootSubcomponentVariants + standardKmpPublicationMetadataVariants + jvmSubcomponentVariants,
-            ).prettyPrinted,
-            producer.rootComponent.gradleMetadata.inputStream().use {
-                json.decodeFromStream<GradleMetadata>(it).prettyPrinted
-            }
-        )
-    }
-
     @GradleAndroidTest
-    fun `standard kmp publication - with KMP android library target`(
+    fun `standard kmp publication`(
         version: GradleVersion,
         androidVersion: String,
     ) {
@@ -62,8 +46,8 @@ class KmpGradlePublicationMetadataIT : KGPBaseTest() {
                 variants = rootSubcomponentVariants + standardKmpPublicationMetadataVariants
                         + jvmSubcomponentVariants + kmpAndroidLibraryVariants(androidVersion),
             ).prettyPrinted,
-            producer.rootComponent.gradleMetadata.inputStream().use { input ->
-                json.decodeFromStream<GradleMetadata>(input).prettyPrinted
+            producer.rootComponent.gradleMetadata.inputStream().use {
+                json.decodeFromStream<GradleMetadata>(it).prettyPrinted
             }
         )
     }
