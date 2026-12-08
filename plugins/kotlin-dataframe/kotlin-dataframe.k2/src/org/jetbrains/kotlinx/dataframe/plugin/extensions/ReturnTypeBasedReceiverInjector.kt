@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.fir.expressions.FirFunctionCall
 import org.jetbrains.kotlin.fir.extensions.FirExpressionResolutionExtension
 import org.jetbrains.kotlin.fir.extensions.captureValueInAnalyze
 import org.jetbrains.kotlin.fir.moduleData
+import org.jetbrains.kotlin.fir.resolve.BodyResolveComponents
 import org.jetbrains.kotlin.fir.resolve.calls.ImplicitExtensionReceiverValue
 import org.jetbrains.kotlin.fir.resolve.providers.firProvider
 import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
@@ -91,7 +92,7 @@ class ReturnTypeBasedReceiverInjector(session: FirSession) : FirExpressionResolu
         // add the outer receiver back on top if it exists, so `this` doesn't change
         val outerReceiver = (containingCallableSymbol as? FirCallableSymbol<*>)?.let { callable ->
             val outerReceiverSymbol = callable.receiverParameterSymbol
-                ?: containingClassDispatchReceiverSymbolOrNull(callable)
+                ?: containingClassDispatchReceiverSymbolOrNull(callable, sessionHolder)
                 ?: return@let null
             ImplicitExtensionReceiverValue(
                 boundSymbol = outerReceiverSymbol,
@@ -105,28 +106,39 @@ class ReturnTypeBasedReceiverInjector(session: FirSession) : FirExpressionResolu
     }
 
     // For a class member, `this` is the dispatch receiver of the containing class. Re-push it as a synthetic receiver
-    // parameter contained in that class: an explicit `this` then keeps the enclosing instance type and lowers to the
-    // class dispatch receiver, just like a regular unqualified `this`. Constructors are skipped, as only inner-class
+    // parameter, so an explicit `this` keeps the enclosing instance type. Constructors are skipped, as only inner-class
     // constructors have a dispatch receiver there, and it stands for the outer instance.
+    //
+    // The shape of the parameter depends on who asks:
+    // - Body resolve: the parameter is contained in the class, so fir2ir lowers `this` to the class dispatch receiver,
+    //   just like a regular unqualified `this`. It's never seen by evaluate expression.
+    // - Context collection (Analysis API's ContextCollector, which provides the scope of code fragments in the
+    //   debugger, among others): the parameter is contained in the callable and captured by evaluate expression.
+    //   CodeFragmentCapturedValueAnalyzer can only capture a receiver parameter of a callable (as an extension receiver
+    //   labeled with the callable name), and the code fragment gets it as a regular parameter.
+    //   At runtime, the debugger doesn't find a labeled extension receiver
+    //   and falls back to the unlabeled `this` with a compatible type: the instance of the containing class.
     private fun containingClassDispatchReceiverSymbolOrNull(
         callable: FirCallableSymbol<*>,
+        sessionHolder: SessionAndScopeSessionHolder,
     ): FirReceiverParameterSymbol? {
         if (callable is FirConstructorSymbol) return null
         val dispatchReceiverType = callable.dispatchReceiverType ?: return null
         val containingClass = session.firProvider.getContainingClass(callable) as? FirClassSymbol<*> ?: return null
         // This doesn't work in REPL snippets, exclude the mechanism there
         if (containingClass.origin == FirDeclarationOrigin.Synthetic.ReplContainerClass) return null
+        val isBodyResolve = sessionHolder is BodyResolveComponents
         val receiverParameter = buildReceiverParameter {
             resolvePhase = FirResolvePhase.BODY_RESOLVE
             moduleData = session.moduleData
             origin = FirDeclarationOrigin.Plugin(DataFramePlugin)
             symbol = FirReceiverParameterSymbol()
-            containingDeclarationSymbol = containingClass
+            containingDeclarationSymbol = if (isBodyResolve) containingClass else callable
             typeRef = buildResolvedTypeRef {
                 coneType = dispatchReceiverType
             }
         }
-        receiverParameter.captureValueInAnalyze = false
+        receiverParameter.captureValueInAnalyze = !isBodyResolve
         return receiverParameter.symbol
     }
 }
