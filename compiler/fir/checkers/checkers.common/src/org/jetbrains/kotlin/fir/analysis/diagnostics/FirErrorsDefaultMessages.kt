@@ -639,6 +639,7 @@ import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NEXT_NONE_APPLICA
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NONE_APPLICABLE
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NON_ABSTRACT_FUNCTION_WITH_NO_BODY
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NON_ASCENDING_VERSION_ANNOTATION
+import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NON_CONST_IN_ANNOTATION_COMPANION
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NON_CONST_VAL_USED_IN_CONSTANT_EXPRESSION
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NON_ERROR_CLASS_EXTENDS_RICH_ERROR
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.NON_ERROR_COMPONENT_IN_NESTED_UNION_TYPE
@@ -4260,6 +4261,10 @@ object FirErrorsDefaultMessages : BaseDiagnosticRendererFactory() {
             ILLEGAL_COMPANION_BLOCK,
             "Companion block inside {0} is prohibited.",
             STRING,
+        )
+        map.put(
+            NON_CONST_IN_ANNOTATION_COMPANION,
+            "Only 'const' properties are allowed in companion blocks of annotation classes."
         )
         map.put(
             COMPANION_BLOCK_NESTED,

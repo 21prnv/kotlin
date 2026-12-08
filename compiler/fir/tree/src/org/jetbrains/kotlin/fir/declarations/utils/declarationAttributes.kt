@@ -127,7 +127,7 @@ var FirProperty.isDelegatedPropertyAttr: Boolean? by FirDeclarationDataRegistry.
 /**
  * Whether this property was deserialized from metadata and the containing class is annotation class.
  */
-var FirProperty.isDeserializedPropertyFromAnnotation: Boolean? by FirDeclarationDataRegistry.data(IsDeserializedPropertyFromAnnotation)
+var FirProperty.isDeserializedMemberPropertyFromAnnotation: Boolean? by FirDeclarationDataRegistry.data(IsDeserializedPropertyFromAnnotation)
 
 /**
  * @see [FirBasedSymbol.klibSourceFile]

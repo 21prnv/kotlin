@@ -1135,6 +1135,7 @@ object FirErrors : KtDiagnosticsContainer() {
     val ILLEGAL_COMPANION_BLOCK: KtDiagnosticFactory1<String> = KtDiagnosticFactory1("ILLEGAL_COMPANION_BLOCK", ERROR, PositioningStrategyKinds.DEFAULT, getRendererFactory())
     val COMPANION_BLOCK_NESTED: KtDiagnosticFactory0 = KtDiagnosticFactory0("COMPANION_BLOCK_NESTED", ERROR, PositioningStrategyKinds.DEFAULT, getRendererFactory())
     val ILLEGAL_COMPANION_BLOCK_MEMBER: KtDiagnosticFactory1<FirBasedSymbol<*>> = KtDiagnosticFactory1("ILLEGAL_COMPANION_BLOCK_MEMBER", ERROR, PositioningStrategyKinds.DECLARATION_SIGNATURE, getRendererFactory())
+    val NON_CONST_IN_ANNOTATION_COMPANION: KtDiagnosticFactory0 = KtDiagnosticFactory0("NON_CONST_IN_ANNOTATION_COMPANION", ERROR, PositioningStrategyKinds.DECLARATION_SIGNATURE, getRendererFactory())
     val COMPANION_EXTENSION_RECEIVER_WITH_TYPE_ARGUMENTS: KtDiagnosticFactory1<ConeKotlinType> = KtDiagnosticFactory1("COMPANION_EXTENSION_RECEIVER_WITH_TYPE_ARGUMENTS", ERROR, PositioningStrategyKinds.DEFAULT, getRendererFactory())
     val COMPANION_EXTENSION_RECEIVER_IS_OBJECT: KtDiagnosticFactory1<FirClassLikeSymbol<*>> = KtDiagnosticFactory1("COMPANION_EXTENSION_RECEIVER_IS_OBJECT", ERROR, PositioningStrategyKinds.DEFAULT, getRendererFactory())
     val COMPANION_EXTENSION_RECEIVER_IS_TYPE_PARAMETER: KtDiagnosticFactory1<FirTypeParameterSymbol> = KtDiagnosticFactory1("COMPANION_EXTENSION_RECEIVER_IS_TYPE_PARAMETER", ERROR, PositioningStrategyKinds.DEFAULT, getRendererFactory())

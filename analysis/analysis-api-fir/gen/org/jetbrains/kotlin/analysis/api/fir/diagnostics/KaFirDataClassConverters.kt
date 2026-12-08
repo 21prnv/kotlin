@@ -2918,6 +2918,12 @@ private fun KaDiagnosticConverterBuilder.addConversions58() {
             token,
         )
     }
+    add(FirErrors.NON_CONST_IN_ANNOTATION_COMPANION) { firDiagnostic ->
+        NonConstInAnnotationCompanionImpl(
+            firDiagnostic as KtDiagnosticWithSource,
+            token,
+        )
+    }
     add(FirJvmErrors.OVERLOADS_LOCAL) { firDiagnostic ->
         OverloadsLocalImpl(
             firDiagnostic as KtDiagnosticWithSource,

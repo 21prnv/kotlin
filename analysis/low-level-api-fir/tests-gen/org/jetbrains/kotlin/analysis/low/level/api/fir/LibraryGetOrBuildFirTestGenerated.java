@@ -456,6 +456,12 @@ public class LibraryGetOrBuildFirTestGenerated extends AbstractLibraryGetOrBuild
     }
 
     @Test
+    @TestMetadata("annotationClassProperty.kt")
+    public void testAnnotationClassProperty() {
+      run("annotationClassProperty.kt");
+    }
+
+    @Test
     @TestMetadata("companionMethod.kt")
     public void testCompanionMethod() {
       run("companionMethod.kt");

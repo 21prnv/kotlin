@@ -1053,6 +1053,7 @@ internal val diagnosticFactoryToPsiElementMap: Map<KtDiagnosticFactoryN, Class<o
     FirErrors.ILLEGAL_COMPANION_BLOCK to PsiElement::class.java,
     FirErrors.COMPANION_BLOCK_NESTED to PsiElement::class.java,
     FirErrors.ILLEGAL_COMPANION_BLOCK_MEMBER to PsiElement::class.java,
+    FirErrors.NON_CONST_IN_ANNOTATION_COMPANION to PsiElement::class.java,
     FirErrors.COMPANION_EXTENSION_RECEIVER_WITH_TYPE_ARGUMENTS to PsiElement::class.java,
     FirErrors.COMPANION_EXTENSION_RECEIVER_IS_OBJECT to PsiElement::class.java,
     FirErrors.COMPANION_EXTENSION_RECEIVER_IS_TYPE_PARAMETER to PsiElement::class.java,

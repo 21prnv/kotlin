@@ -6094,6 +6094,11 @@ internal class IllegalCompanionBlockMemberImpl(
     token: KaLifetimeToken,
 ) : KaAbstractFirDiagnostic<PsiElement>(firDiagnostic, token), KaFirDiagnostic.IllegalCompanionBlockMember
 
+internal class NonConstInAnnotationCompanionImpl(
+    firDiagnostic: KtDiagnosticWithSource,
+    token: KaLifetimeToken,
+) : KaAbstractFirDiagnostic<PsiElement>(firDiagnostic, token), KaFirDiagnostic.NonConstInAnnotationCompanion
+
 internal class CompanionExtensionReceiverWithTypeArgumentsImpl(
     override val type: KaType,
     firDiagnostic: KtDiagnosticWithSource,

@@ -2578,6 +2578,7 @@ object DIAGNOSTICS_LIST : DiagnosticList("FirErrors") {
         val ILLEGAL_COMPANION_BLOCK_MEMBER by error<PsiElement>(PositioningStrategyKind.DECLARATION_SIGNATURE) {
             parameter<FirBasedSymbol<*>>("symbol")
         }
+        val NON_CONST_IN_ANNOTATION_COMPANION by error<PsiElement>(PositioningStrategyKind.DECLARATION_SIGNATURE)
 
         val COMPANION_EXTENSION_RECEIVER_WITH_TYPE_ARGUMENTS by error<PsiElement> {
             parameter<ConeKotlinType>("type")

@@ -16,6 +16,8 @@ import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors.CYCLE_IN_ANNOTATION_PARAMETER_ERROR
 import org.jetbrains.kotlin.fir.declarations.*
+import org.jetbrains.kotlin.fir.declarations.utils.isConst
+import org.jetbrains.kotlin.fir.declarations.utils.isStatic
 import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
 import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
@@ -125,6 +127,11 @@ object FirAnnotationClassDeclarationChecker : FirRegularClassChecker(MppCheckerK
             }
             is FirNamedFunctionSymbol if member.isSynthetic -> {
                 // DO NOTHING to avoid reporting synthetic functions
+            }
+            is FirCallableSymbol if member.isStatic -> {
+                if (!member.isConst) {
+                    reporter.reportOn(member.source, FirErrors.NON_CONST_IN_ANNOTATION_COMPANION)
+                }
             }
             else -> {
                 reporter.reportOn(member.source, FirErrors.ANNOTATION_CLASS_MEMBER)
